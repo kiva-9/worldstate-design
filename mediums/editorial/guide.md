@@ -1,12 +1,20 @@
-# Editorial / 阅读空间与分页
+# Editorial / Reading Space & Pagination
 
-用于艺术书、长文报告、技术白皮书、图文教程、PDF。文案和证据优先，只有经授权才删改原文。章节构图根据内容变化，不按模板分页塞满。长文阅读和检索比构图奇观更重要。
+For art books, long-form reports, white papers, illustrated guides, and print or screen PDFs. Content and evidence come first; only abridge source copy with authorization. Vary page compositions around content shifts rather than forcing fixed templates, and prioritize sustained reading and retrieval over visual spectacle.
 
-- 确定尺寸、横竖版、屏幕/印刷、页边距、出血和装订需求。实验性横版适合数字阅读和地图式叙事；需要普通打印、手机阅读或行业标准时调整尺寸。出血、CMYK、裁切标记只在实际印刷要求时使用。
-- 保留版心、列宽和基线的稳定性；对长中文正文，以约 25–38 汉字/行为起点，按实际字体尺寸和读者调整。正文可从约 10–12pt（A4/纸面）开始测试，数字横版应确保在常用缩放比例下舒适。不要把正文压入斜向裁切区域。
-- 目录可以是地图，但必须有清楚的文字索引、页码和链接。章节扉页、过渡页、安静阅读页、语义构型页交替；页眉和章节标签是读者坐标。
-- 跨页构图有共同轴，但每个单页应保有合理阅读顺序；屏幕 PDF 不默认需要双页并排。装饰不压过正文。图形表达关系而非伪造数据。
-- 保留真实、可选择的正文、嵌入合规字体、文字书签、实际跳转；长文提供目录和页码，避免孤行、截断、意外空白页。可访问性需求较高时，需另行确认 PDF 标记结构与阅读顺序；不能只看视觉宣布合规。
-- 纸页没有强制播放的动效。时间来自翻页、重复、跨页呼应、静默和构图变化。电子出版若需要真实动画，转交 Web/Motion 分支，并保留静态版。
+## Typography & Reading Space
 
-示例：[长文的场景编排](../../examples/editorial/sequence.md)。逐页渲染核对原文、标题、页码、书签、链接和图形裁切后再交付。
+- Confirm target dimensions, orientation, screen vs. print medium, margins, bleed, and binding allowances first. Landscape spreads suit digital reading and spatial monographs; use portrait formats (A4/Letter) when standard office printing, mobile reading, or industry conventions call for them. Add bleed, CMYK profiles, and crop marks only for true print production.
+- Keep grid baselines, column measure, and running headers steady. Aim for ~55-75 characters per line in Latin prose (or ~25-38 characters in CJK long-form columns) and test body copy around `10-12pt` for print/A4, ensuring digital spreads remain comfortable at normal zoom. Never force body prose inside angled clip paths.
+- A table of contents may double as a spatial map, provided clear text entries, page numbers, and working links remain. Alternate chapter openers, transition pages, quiet reading columns, and diagram spreads; keep running headers and section tags reliable.
+- Multi-page spreads may share an axis, while every single page must preserve clean reading order on its own (screen PDFs do not assume side-by-side spread viewing by default). Diagrams must clarify relationships without fabricating telemetry.
+- Preserve real selectable text, compliant embedded fonts, PDF outline bookmarks, and live internal links; prevent orphans, widows, clipped captions, and accidental blank pages. Where strict accessibility compliance is required, explicitly verify PDF tag trees and reading order rather than assuming visual inspection suffices.
+- Printed pages never play timeline animations. Temporal rhythm comes from page turns, recurring coordinates, cross-page anchors, quiet spreads, and compositional contrast.
+
+## Engineering & PDF Pipeline
+
+- **HTML + CSS Paged Media -> PDF (ideal for modern white papers, technical manuals, and dual screen/print editions):** Control pagination cleanly using `@page` (e.g. `@page { size: A4; margin: 18mm 16mm; }`), `@media print`, `break-inside: avoid`, `break-after: avoid`, and `orphans: 3; widows: 3;`, then export via Chromium Headless (`page.pdf(print_background=True, prefer_css_page_size=True)` or `python3 scripts/audit_web.py --target <file.html> --print-pdf --out-dir <dir>`) or WeasyPrint.
+- **Typst / LaTeX (preferred for multi-chapter books, academic manuscripts, and strict pagination):** When Typst is available, use it for deterministic running headers/footers, TOC/outline generation, cross-references, and math; use LaTeX when publisher templates or legacy macro packages dictate it.
+- **Page-by-page PDF inspection loop:** Rasterize exported PDFs (`pdftoppm -png -r 150 out.pdf page`) and inspect every page for chapter openings, split tables/figures, header collisions, and orphan lines; verify selectable text (`pdftotext out.pdf -`) and internal link destinations.
+
+Examples: [Editorial Sequence](../../examples/editorial/sequence.md) and [Print-Ready Field Manual](../../examples/editorial/field-manual.html) (demonstrating a non-default warm paper & blueprint palette). Render and inspect every page before final delivery.

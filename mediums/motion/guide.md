@@ -1,63 +1,61 @@
-# Motion / 时间叙事与动效设计
+# Motion / Temporal Choreography & Animation
 
-**不要让每个元素都动，让真正发生变化的关系动起来。**
+**Do not animate everything—animate only what meaningfully changes.**
 
-本分支同时覆盖 UI 反馈、网页/应用场景过渡、演示文稿动画、动态图形、品牌片头、解释型视频和程序化动画。参考 [时间构型库](../../patterns/temporal-patterns.md)。画面可静止时仍然要成立；运动应揭示新信息、维持空间连续性、给出反馈或表达节奏，而不是填满时间。
+This branch covers UI micro-feedback, web/app state transitions, presentation builds, motion graphics, title sequences, explainer videos, and programmatic animation. Pair with the [Temporal Pattern Library](../../patterns/temporal-patterns.md). Every composition must work when paused at rest; motion exists to reveal information, preserve spatial continuity, confirm input, or shape pacing—never merely to fill seconds.
 
-## 1. 动效导演协议
+## 1. Motion Direction Protocol
 
-1. 找到要被观众理解的变化：进入、离开、连接、分裂、聚焦、状态切换、真实过程或不确定性。给动效一句意义描述；说不出来则考虑删除。
-2. 先设计首尾静态帧、主动作、静止主体、视觉锚点，再决定路径和中间状态。动作变化前后保留识别线索，如对象 ID、色彩、位置或形状。需要表达断裂时才刻意断开连续性。
-3. 把运动分层：主动作（故事或用户操作）、次动作（辅助关系）、环境动作（可选氛围）。任一时刻优先一个主焦点；次动作不抢夺注意力。没有必要时环境层静止。
-4. 画时间表：起始、触发、变化峰值、停稳、阅读保持、离场。区分叙事时长和动作时长。文字可读后再进入下一段；快速切换可能需要更少内容，不是更快地移动文字。
-5. 根据媒介实现。交互动效是可中断的状态机；成片是可重复采样的时间函数。避免把视频时间线直接套进所有 UI 动效。
-6. 检查关键帧、完整播放、交互压力或确定性导出。渲染后回看，调整真实读速、节奏、边界遮挡和动势，而不只改 easing。
+1. **Name the change:** Identify what the viewer needs to understand—entrance, exit, split, connection, focus shift, state toggle, true progression, or uncertainty. Describe each motion's purpose in one sentence; if you cannot, remove it.
+2. **Design keyframes first:** Establish start and end static states, primary action, stationary elements, and visual anchors before interpolating paths. Preserve identity cues (ID, color, anchor position, or shape) across states unless intentionally staging a break.
+3. **Layer attention:** Separate primary motion (story or user trigger), secondary motion (supporting context), and ambient motion (optional atmosphere). Keep one focal protagonist at any instant and leave the ambient layer static unless needed.
+4. **Build a cue sheet:** Map start time, trigger, peak motion, settle time, reading hold, and exit. Separate narrative duration from transition speed—when a beat feels rushed, trim words rather than whipping text past unreadable speeds.
+5. **Implement for the medium:** Interactive UI motion is an interruptible state machine; linear video is a deterministic function of time `f(t)`. Never force linear video timelines onto interactive controls.
+6. **Review rendered frames:** Check keyframes, full playback, interruption stress, or deterministic frame exports; tune actual reading time, rhythm, collisions, and momentum rather than tweaking easing curves alone.
 
-## 2. 运动语法与时间 token
+## 2. Motion Grammar & Timing Tokens
 
-这些是初始值，必须按距离、阅读量、帧率、输入方式和情绪调整。时间 token 以毫秒表达；影片内部再映射到帧。近处轻反馈不该等一秒，讲解复杂机制不能只给一秒。
+Use these ranges as calibrated starting points scaled by travel distance, copy length, frame rate, input modality, and tone—never let near-field button feedback wait a full second, and never cram a complex explanation into one second. Web/UI surfaces may adopt the optional [motion-tokens.css](../../assets/motion-tokens.css) stylesheet (`--ws-motion-*` custom properties and `@media (prefers-reduced-motion: reduce)` hooks; CSS tokens alone do not cover JS state interruption, cleanup, or pause controls).
 
-| 层级 | 起始范围 | 推荐用途 |
+| Tier | Starting Range | Typical Use |
 |---|---|---|
-| Instant | 0–100ms | 焦点、选择、输入与即时确认；必要时直接变更 |
-| Feedback | 120–220ms | 按钮、开关、选中状态、轻量弹层 |
-| State | 180–350ms | 面板打开、局部状态、重新排序 |
-| Scene | 300–700ms | 场景过渡、共享对象切换、语义边界显现 |
-| Narrative | 0.6–2s 或更长 | 单个讲解动作、路径演进、构图重组 |
-| Hold | 按内容和阅读速度决定 | 文字、关键画面、理解与停顿 |
+| Instant | `0-100ms` | Focus rings, selection ticks, instant state swaps |
+| Feedback | `120-220ms` | Buttons, toggles, active pills, compact popovers |
+| State | `180-350ms` | Drawers, panels, local state shifts, list reorders |
+| Scene | `300-700ms` | Shared-element transitions, scene shifts, seam reveals |
+| Narrative | `0.6-2s+` | Single explanatory beat, path trace, structural morph |
+| Hold | Content-driven | Reading completion, comprehension pause, visual rest |
 
-- 进入常从减速曲线开始，如 `cubic-bezier(.16,1,.3,1)`；离场可适当加速，如 `cubic-bezier(.4,0,1,1)`；双向变化可用 `cubic-bezier(.4,0,.2,1)`。移动/缩放和颜色变化的速度不必完全相同。
-- 有确定物理含义的恒速进度、数据时间轴可用 linear；严肃信息不默认弹簧、过冲、回弹。交互需要弹簧时用受控、可收敛的参数，不能影响最终状态。
-- Stagger 只在需要表达顺序时用，短元素可从 35–80ms 开始；总时间设上限，重要内容不因序列动画被长时间隐藏。不要逐字逐行飞入所有文本。
-- 距离影响时长；长路径通过阶段或缩放组织，不靠无限拉长过渡。退出和切换不阻塞下一次操作。
-- 运动匹配含义：同一对象保留身份，边界穿越表达真实的过渡，节点连接表达真实的关系，镜头推进表达观察尺度，留白与停顿表达尚未定义。图像并非事实本身，明确区分抽象示意与真实数据。
+- Start entrances on decelerating curves such as `cubic-bezier(.16,1,.3,1)`, exits on accelerating curves like `cubic-bezier(.4,0,1,1)`, and symmetric shifts on `cubic-bezier(.4,0,.2,1)`. Transform and color changes need not share identical durations.
+- Use `linear` timing for constant-rate progress bars or deterministic timelines; avoid unmotivated springs, overshoot, or bounce in serious informational work. When springs fit interactive feel, keep damping strictly convergent.
+- Use stagger (`35-80ms` starting steps) only when order communicates sequence; cap total stagger so critical copy is never held invisible, and avoid sliding in every paragraph line by line.
+- Scale duration reasonably over distance—bridge huge jumps via focus cuts or scale transitions instead of dragging objects across screen for seconds. Never block subsequent user input behind exit animations.
+- Match motion to meaning: preserve object identity across state boundaries, distinguish conceptual schematics from measured telemetry, and hold open negative space where outcomes remain undefined.
 
-## 3. UI 与网页：motion as feedback
+## 3. UI & Web: Motion as Feedback
 
-使用稳定状态模型，例如 `closed → opening → open → closing`，同时允许从任意中间状态反向、取消、重新触发。行为始终以最终逻辑状态为准，不依赖动画结束才提交关键操作。不要让视觉状态与 aria-expanded/焦点/DOM 存在状态不一致。复杂重排可采用 FLIP 或共享元素策略，确保键盘焦点和列表项身份稳定。
+Model UI motion with explicit interruptible states (e.g., `closed -> opening -> open -> closing`) supporting mid-flight reversal, cancellation, and rapid re-triggering. Commit logical state immediately so actions never wait for animations to finish, and keep `aria-expanded`, keyboard focus, and DOM presence synchronized with visual state. Use FLIP or shared-element transitions for complex reorders while preserving focus stability.
 
-优先 CSS transition、CSS animation 或 Web Animations API 等原生机制；SVG 适合少量路径，Canvas/WebGL 适合确有大量图形或 3D 需求。按项目实际技术栈选择库，不擅自添加依赖。优先 transform 与 opacity，谨慎动画布局属性、复杂滤镜及大量阴影；限制持续 RAF、粒子数与 GPU 开销；离屏/后台暂停非必要动画，销毁组件时清理动画和监听器。
+Prefer native CSS transitions, CSS `@keyframes`, and Web Animations API; use SVG for bounded vector choreography and Canvas/WebGL only where object count or 3D demands it, without adding heavy libraries unnecessarily. Animate `transform` and `opacity` primarily, avoid layout thrashing and excessive filters/shadows, pause off-screen or background-tab loops (`visibilitychange`), and clean up timers/listeners on unmount.
 
-交互必须支持键盘、触摸、快速重复、途中取消、屏幕重排。不要用 hover 作为唯一入口，不做全屏滚动劫持。支持 `prefers-reduced-motion` 及必要的暂停/停止，减少非必要移动、缩放、视差和闪烁；静态文本、导航、状态与功能保持完整。自动运动的非必要内容若与其他内容并行超过 5 秒，应提供暂停/停止/隐藏机制。避免任何危险闪烁，尤其高对比大面积快速明灭。
+Support keyboard, touch, rapid repeated triggers, cancellation, and viewport reflow. Never lock access behind hover-only triggers or scroll-jacking. Honor `prefers-reduced-motion`, provide pause/stop/hide controls for auto-playing non-essential motion exceeding 5 seconds, and prevent high-contrast large-area flashing. Reduced motion means replacing wide spatial jumps with calm instant updates or gentle low-amplitude fades—never merely shortening sweeping travel to `1ms`.
 
-减少动态不是把所有操作延迟改成极短后仍然发生大范围跳动，而是选择静态或低移动的替代设计。例如直接显示面板、替换大型空间变形为静态关系图、用低幅淡入确认操作。用户可立即跳到结果。
+## 4. Video & Motion Graphics: Motion as Narrative
 
-## 4. 视频与动态图形：motion as narrative
+- Confirm distribution specs early (`1920x1080`, `16:9`, `24/25/30fps` common baseline; `60fps` when recording crisp UI screencasts). Re-compose vertical and square cuts natively instead of cropping widescreen frames blindly.
+- Author a shot sheet and storyboard before animating keyframes, specifying start/end times, narration/captions, graphic change, primary action, hold, cut, and audio per beat. Derive shot duration from reading speed rather than forcing fixed 3-second beats.
+- Read every caption and callout aloud at real speed; hold short phrases comfortably and never fly legends, units, and subtitles past simultaneously. Keep core content inside ~5-8% safe margins and clear of platform UI overlays.
+- Explain mechanics via scale changes around shared coordinates, boundary crossings, and traced trajectories before defaulting to 3D cameras, artificial depth-of-field, camera shake, or whip zooms. Keep sightlines and color-field continuity intentional across cuts.
+- Treat sound as an optional narrative layer—silence, ambient bed, restrained rhythm, or crisp confirmation cues. Respect asset licenses, skip gratuitous transition whooshes, mix voice cleanly to target loudness, and always provide captions, transcripts, or visual equivalents for essential audio information.
+- Build programmatic video on deterministic frame functions `f(t)` (Remotion, Canvas/SVG, Blender, or headless frame capture)—never wall-clock timers, unseeded randomness, or live network calls during render. Render keyframes and low-res previews before final export, and audit any generative video assets for anatomy, legibility, and continuity.
+- Deliver clean project sources, captions, and master codecs (e.g. H.264/MP4 for general distribution or alpha-capable formats where compositing requires it) rather than mistaking drafts for masters.
 
-- 确认分发渠道与格式。通用默认起点是 1920×1080、16:9、24/25/30fps 其一（UI 演示可能需要 60fps）；竖屏和方形重新编排，不只是裁切。按目标平台确定实际导出，不盲目指定 4K/高帧率。
-- 先产出 storyboard 和镜头/段落表，再制作关键帧与动作；对每段指定开始/结束、台词/字幕、图形变化、主动作、停留、转场与声音。时长从内容推导，不要求固定 3 秒一幕。
-- 读速以实际内容试读。短句也要有足够稳定的显示时间；说明、字幕、单位、图例不要同一瞬间飞过。字幕不要覆盖重要图形，按实际投放平台确认安全区、字幕/文字大小与编码。默认将核心信息放在画面内约 5–8% 安全边距内，字幕/平台 UI 可能需要更多。
-- 镜头可以通过同一坐标的尺度变换、边界穿越、节点追踪来解释内容，不默认使用 3D、景深、抖动、快速变焦。保持逻辑方向、视线锚点和色场连续性。切镜时有明确语义理由。
-- 声音是可选叙事层：静默、环境声、低调节奏、一次真正的状态确认。尊重音乐/素材许可，不用无意义 whoosh 填满每个转场；有对白时保持清楚，按实际渠道响度要求混音。关键内容不能只存在于声音里；必要时给字幕、文字稿或视觉等价。
-- 程序化视频适用确定性的帧时间轴（Remotion、Canvas/SVG、Blender、其他实际可用渲染方式），不要依赖真实墙钟、随机无种子、实时网络或 DOM 播放时机。相同帧、输入和环境应能复现同一视觉。先渲染关键帧/低分辨率试片，再做目标规格导出。生成式视频可用于素材和特定镜头，但要检查形态、文字和连续性，不作为精确数据图表的唯一来源。
-- 源工程、素材、字幕、最终文件按需求交付；普通分发可考虑 H.264/MP4，透明动画需要与目标平台兼容的格式。保留适用色彩空间和音轨设定，不能把预览当母版。
+## 5. Slide & Print Timing
 
-## 5. PPT 动画与印刷时间
+Keep presentation decks speaker-paced with object continuity checked against [Slides](../slides/guide.md). Editorial PDFs generate rhythm through page turns, margins, repetition, and quiet spreads—never embed playback loops unless delivering an explicitly interactive electronic edition.
 
-PPT 以演讲者可控的步骤和对象连续性为主，按 [Slides](../slides/guide.md) 判断实际软件的动画支持。报告/PDF 则用分页和静默创造节奏，除非请求电子交互版，否则不加入播放动画。
+## 6. Real Delivery & Quality Gate
 
-## 6. 真实交付与质量门
+Audit start/end keyframes, motion peaks, text hold windows, loop seams, frame rate/compression, audio/caption sync, and clipping. Interactive surfaces must additionally pass interruption, rapid re-trigger, reduced-motion, and reflow tests (use [audit_web.py](../../scripts/audit_web.py) for web deliverables). Watch every exported video end-to-end when a player is available; if playback review was skipped, disclose that limit.
 
-检查起止关键帧、变化峰值、文字停留、循环接缝、颜色/帧率/压缩、音画与字幕、边界和重叠。交互项目还要测试中断、快速多次触发、低动态模式和布局变动。能渲染成视频的任务，至少实际播放一次最终输出；缺乏播放器时明确未完成播放审查。
-
-[Motion Lab](../../examples/motion/motion-lab.html) 是可离线播放、暂停、拖动时间轴、跳转章节的确定性示例，默认静止而非自动播放。`window.worldstate.seek(seconds)` 只供程序控制本示例；[渲染脚本](../../scripts/render_motion.py) 可导出它的帧和 MP4。不要把示例中重复出现的抽象轨道套进所有视频。
+[Motion Lab](../../examples/motion/motion-lab.html) is a deterministic offline 4-scene example—static by default, with play/pause, scrubbing, chapter jumps, and reduced-motion keyframe snapping. `window.worldstate.seek(seconds)` drives deterministic frame sampling for this example via [render_motion.py](../../scripts/render_motion.py); adapt your own renderer and visual motifs to fit each new project.

@@ -1,12 +1,12 @@
-# 示例 / 潮汐之间：从观测点到系统
+# Example / Between Tides: From Observation Point to System
 
-这是 **幻灯片分镜方案，不是 PPTX 文件**。用于示范如何把共享语法转成 4 张 16:9 的可编辑演示稿。主题是假设的观测概念，不提供虚构实测数据。演讲型，正文应为少量关键短句，解释写入备注。
+This is a **slide storyboard specification, not a `.pptx` file**. It shows how to translate one shared visual grammar into four `16:9` editable slides for a spoken presentation—keeping slides concise and placing detailed context in speaker notes.
 
-| 页 | 画面与文案 | 原生元素与层次 | 可选动效及静态等价 |
+| Slide | Visual & Headline | Native Elements & Hierarchy | Optional Motion & Static Equivalent |
 |---|---|---|---|
-| 01 原点 | 深墨绿场，左侧大字“从一个观测点开始”，右侧唯一荧光坐标 | 文本框、节点、同心曲线；坐标为后续定位锚点 | 坐标出现，保持；静态显示节点与曲线 |
-| 02 边界 | 矿物纸与淡紫域由倾斜边界分开，“边界不是终点” | 原生自由形状作为色面；两个明确标签 | 上一页节点留在共享坐标，边界显现；无 Morph 则直接分步页 |
-| 03 共鸣 | 两个观测域相交，连接线突出“在关系中理解变化” | 圆/椭圆和线条，两个带文本标签的中心 | 保留第一个节点、第二个出现，连线绘制；静态显示完整关系 |
-| 04 地平 | 回到深墨绿，一条未闭合路径延伸至画面边缘，“每次观测都开启下一次” | 共享坐标、开放路径，保持大量留白 | 路径延伸后停稳；不自动切走结论页 |
+| **01 Origin** | Ink ground, large left headline *"Begin with one observation point"*, single Signal node on the right | Text frame, coordinate circle, concentric ellipses; node coordinate anchored for subsequent slides | Node and rings emerge and settle; static fallback shows complete figure |
+| **02 Boundary** | Paper and Mist fields split by an angled seam: *"A boundary is not an end"* | Native freeform polygons as color fields; two clean field labels | Previous node stays locked at its shared coordinate as the seam opens; use stepped slides if Morph is unavailable |
+| **03 Resonance** | Two observation fields intersect with a linking arc: *"Understand change in relation"* | Ellipses and stroke path, two clearly labeled centers | Anchor first node, reveal second node, trace linking arc; static view shows full relation |
+| **04 Horizon** | Return to Ink ground; unclosed curve extends toward the frame edge: *"Every observation opens the next"* | Shared coordinate, open curve, generous negative space | Curve extends and settles; never auto-advance past the closing slide |
 
-所有对象都是抽象叙事示意，并非真实潮汐测量。需实测时替换为可靠数据、单位、来源和可读图例；不允许将装饰曲线当图表。此示例的运动逻辑在 [Motion Lab](../motion/motion-lab.html) 中另有程序化转译。
+All figures here are conceptual narrative diagrams rather than measured tidal records. For real telemetry, supply verified datasets, units, sources, and legends—never pass decorative curves off as data. See [Motion Lab](../motion/motion-lab.html) for a programmatic animation of the same four-state arc, or [deck-preview.html](deck-preview.html) for an interactive `16:9` browser deck using a non-default daylight palette.

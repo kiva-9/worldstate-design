@@ -1,68 +1,75 @@
-# WORLDSTATE 视觉语法
+# WORLDSTATE Visual Language
 
-原始设计取自 WORLDSTATE 横版艺术书的几何与排版逻辑。下面的色值来自源作品；网页字号、响应式和交互规则是为数字媒介新增的。所有参数都是可适配的起点，不是必须机械遵守的限制。
+The original geometry and typographic logic came from the landscape WORLDSTATE art book. The default hex values below originate there, while web type scales, responsiveness, and interaction rules were added for digital surfaces. Every parameter here is an adaptable starting point, never a rigid rule.
 
-## 1. 色场：环境、地形、事件
+## 1. Color Fields: Terrain, Surface, and Events
 
-| Token | HEX | 角色 |
+| Token | HEX | Role |
 |---|---|---|
-| Ink | `#172322` | 深墨绿，夜间空间、深底、文字和线条 |
-| Paper | `#EDE9DE` | 温暖矿物纸色，主要阅读区域 |
-| Signal | `#DCFA62` | 高可见度黄绿，坐标、节点、关键行动 |
-| Mist | `#C2B7E2` | 淡紫，抽象、思考、连接、过渡 |
-| Ice | `#BFE1E4` | 浅冰蓝，开放空间、数据与流动 |
-| Ember | `#F5A183` | 珊瑚橙，转折、人的经验、摩擦或边界 |
-| Line on paper | `#546662` | 可见的边界与结构线，非正文默认色 |
-| Line on ink | `#9CB1A5` | 深色区域可见的细线与次要信息 |
+| Ink | `#172322` | Deep pine-black for dark worlds, primary dark backgrounds, text, and rules |
+| Paper | `#EDE9DE` | Warm mineral paper for primary long-form reading zones |
+| Signal | `#DCFA62` | High-visibility chartreuse for coordinates, nodes, and key calls to action |
+| Mist | `#C2B7E2` | Soft lavender for abstraction, reflection, connection, and transitions |
+| Ice | `#BFE1E4` | Pale ice blue for open fields, data contexts, and flow |
+| Ember | `#F5A183` | Coral ember for turning points, human experience, friction, or boundaries |
+| Line on paper | `#546662` | Structural borders and grid lines on light fields (not default body text) |
+| Line on ink | `#9CB1A5` | Hairline rules and secondary metadata on dark fields |
 
-使用方式：底色通常由 Ink 与 Paper 两个基础世界组成，强调色不是每张卡片的装饰，而是一块地形、一道边界或一个事件。色块允许切过网格但不可遮挡文本。Signal 在浅纸底上只作为小图形或带深墨文字的色面，不直接作低对比正文。四种强调色任选其一或两种作为页面主色，其余按需使用，不要求每一页都出现所有颜色。色彩分工按项目内容定义，不暗示固定心理学含义。
+Usage: pair Ink and Paper as alternating ground worlds. Treat accent colors as a terrain field, boundary, or event—not repetitive card chrome. Color blocks may cut across grid columns without obscuring text. On Paper, keep Signal strictly for small marks or high-contrast controls with Ink labels, never low-contrast body copy. Pick one or two accents per view rather than forcing all six colors onto every screen, and assign color roles from project meaning rather than generic color psychology.
 
-避免大面积无意义渐变、霓虹光晕、玻璃拟态、过量阴影和饱和背景上的低对比文本。若主题需要光影或渐变，必须有明确的叙事理由。
+Avoid gratuitous large gradients, neon glow, glassmorphism, heavy drop shadows, and low-contrast copy over saturated backgrounds. Use lighting or gradients only when justified by content.
 
-## 2. 字体：三个信息层
+### Palette Translation Examples
 
-- 显性结构：现代无衬线，清晰有重量。中文使用 `Noto Sans SC`, `PingFang SC`, `Microsoft YaHei`, sans-serif 等；英文可用系统 sans-serif。大标题 `clamp(2.4rem, 6vw, 6rem)`，次级标题随内容和容器缩放。
-- 阅读内容：中文可用 `Noto Serif SC`, `Songti SC`, `STSong`, serif，英文用 Georgia 或适合品牌的 serif。页面默认约 16–18px，正文行高 1.75–1.9，中文单列优先约 25–38 字宽，英语约 55–75 字符宽。功能 UI 可以全用无衬线以提升一致性。
-- 坐标与元信息：`ui-monospace`, `SFMono-Regular`, `Menlo`, monospace；字号约 11–13px，拉开英文字符间距，表达章节、索引、分类或状态。中文不大幅加 tracking。元信息不能替代真正的标题或重要说明。
+To avoid locking projects into Ink + Signal, here are two complete non-default palettes that implement WORLDSTATE grammar without ellipses or orbital diagrams:
 
-字体不随意铺满页面。标题、正文、元信息形成一个稳定体系。不要加载未经授权字体；系统字体回退可用。避免全部文字都使用极细字重。
+| Theme Direction | Grounds & Text | Primary & Secondary Accents | Rules & Reference Example |
+|---|---|---|---|
+| **Editorial Field Manual (Warm Paper & Blueprint)** | Paper `#FAF8F4` · Slate Ink `#1C2430` · Quiet Stone `#EDE8DF` | Terracotta `#B84A27` · Blueprint Blue `#2B5B7C` | Hairline `#D5CEC2` · [field-manual.html](../examples/editorial/field-manual.html) |
+| **Daylight Deck (Charcoal & Vermilion)** | Stage `#F6F5F0` · Charcoal `#141413` · Sand `#EAE6DC` | Vermilion `#D94E28` · Cobalt `#2D4D8A` | Hairline `#CBC6BA` · [deck-preview.html](../examples/slides/deck-preview.html) |
 
-## 3. 空间与阅读节奏
+## 2. Typography: Three Information Tiers
 
-- 桌面以 12 列逻辑网格为起点，灵活使用 7:5、8:4、5:2:5 或 4:8；边距可从 `clamp(1.25rem, 5vw, 6rem)` 开始。移动端以单列或 2 列短信息为主。
-- 让每个章节拥有一个空间主角：整片色域、一道裂隙、一组路径、一条对角界线或大面积静默。非对称不等于无对齐：内容块共享基线、边界、轴或列线。
-- 纵向节奏采用高密度与低密度交替、深与浅的色场交替，以及全宽与限宽阅读交替。不要求每个区块占满一屏，文本也不应被压缩进固定高度。
-- 关键句可以从正文流中取出，成为跨列的文字节点、边界上的标注、单独的色面或路径终点。但只抽出真正重要的句子，不重复展示每段摘要。
-- 留白应体现距离、暂停、分隔或未知。不要用随机装饰填满所有留白，也不要为模仿印刷书而在移动端留下几个屏幕的空白。
+- **Structural display:** Clean sans-serif with clear weight (`system-ui`, or appropriate system stacks such as `Noto Sans SC` / `PingFang SC` / `Microsoft YaHei` when delivering CJK content). Hero display scales cleanly around `clamp(2.4rem, 6vw, 6rem)`, with secondary headings sized to content and container.
+- **Long-form reading:** Legible serif (`Georgia` or brand serif; `Noto Serif SC` / `Songti SC` / `STSong` for CJK prose). Body size around `16-18px` with `1.75-1.9` line height and comfortable measure (~55-75 characters in Latin, ~25-38 characters in CJK). Functional UI views may use sans-serif throughout for consistency.
+- **Coordinates & metadata:** `ui-monospace`, `SFMono-Regular`, `Menlo`, `Consolas`, monospace around `11-13px` with generous tracking for chapters, indices, categories, and state markers. Keep tracking modest on CJK labels. Metadata never replaces real headings or clear prose.
 
-## 4. 几何图形的语义映射
+Keep font families disciplined across the three tiers. Never bundle or hotlink unlicensed fonts; rely on compliant system fallbacks or licensed project fonts. Avoid setting all copy in ultra-thin weights.
 
-| 内容关系 | 推荐图形 |
+## 3. Spatial & Reading Rhythm
+
+- Start desktop web layouts on a 12-column logical grid (7:5, 8:4, 5:2:5, or 4:8 splits) with `clamp(1.25rem, 5vw, 6rem)` gutters, reflowing to 1 or 2 clean columns on mobile.
+- Give each chapter a clear spatial protagonist: a solid field, a rift, a path, a diagonal seam, or calm negative space. Asymmetry still requires alignment along shared baselines, edges, axes, or column tracks.
+- Alternate high and low density, dark and light fields, and full-bleed vs. narrow-measure reading blocks. Sections do not need fixed viewport heights that crush text.
+- Pull truly pivotal sentences out into cross-column callouts, boundary annotations, or path endpoints—never repeat every paragraph as a giant pull-quote.
+- Negative space represents distance, pause, separation, or the unknown. Never pad mobile views with multi-screen empty voids just to mimic print spreads.
+
+## 4. Semantic Mapping for Geometry
+
+| Content Relationship | Recommended Visual Form |
 |---|---|
-| 范围、限制、转换、跨越 | 斜向边界、裁切色场、裂隙 |
-| 两个独立主体之间的连接 | 双中心等高线、两个相交的轨道、留有距离的节点 |
-| 成长、演进、变化 | 渐变密度的等距曲线、分叉轨迹、开放的末端 |
-| 分类、方向、探索入口 | 星图拓扑、带文本标签的坐标节点、索引路径 |
-| 对立或互补的价值 | 左右色域、交界通道、对向文字锚点 |
-| 选择、机会、未知 | 未闭合轮廓、延伸到边缘的虚线、未定义的留白 |
-| 过程与真实数据 | 真实时间轴、流程图、可阅读图表；不得以装饰曲线伪造测量结果 |
+| Scope, limits, transformation, crossing | Diagonal seam, clipped background field, rift |
+| Connection between two distinct subjects | Dual-center contours, intersecting lanes, spaced nodes |
+| Growth, progression, evolution | Graduated curves, branching trajectories, open endings |
+| Taxonomy, direction, exploration map | Node topology with explicit text labels and index paths |
+| Opposing or complementary values | Split fields, shared seam channel, opposing text anchors |
+| Choice, opportunity, unknown | Unclosed contours, dashed trajectories extending to edge, quiet void |
+| Process and measured data | True timelines, flow diagrams, labeled charts; never fake measurements with decorative curves |
 
-图形优先使用 SVG 路径、圆、等高线和 CSS 裁切。一般采用 1–1.5px 的结构线与清晰的高亮节点。几何图不是随便加的抽象插画，而应该能用一句话说明它在表达什么。纯装饰 SVG 标记为 `aria-hidden="true"`；信息图必须有文字等价说明。文字保持为真实 HTML，不要将重要正文栅格化。
+Prefer crisp SVG paths, circles, contours, and CSS clipping with `1-1.5px` structural lines and clear node highlights. Every geometric figure should have a one-sentence explanation of what it communicates. Mark purely decorative SVGs `aria-hidden="true"` and provide text equivalents for informational diagrams. Keep important text as real selectable HTML, never rasterized images.
 
-## 5. 交互与动作
+## 5. Interaction & Motion
 
-稳定导航、语义链接、浏览器前进后退、键盘、常规滚动、文字选择和搜索优先于沉浸形式。地图导航可作为第二入口，但至少保留正常文档阅读和清晰定位。可点击元素不靠颜色单独区分。
+Reliable navigation, semantic links, browser back/forward history, keyboard focus, standard scrolling, text selection, and find-in-page take priority over immersive gimmicks. Spatial maps work well as secondary navigation alongside a normal document index. Clickable elements must never rely on color alone.
 
-微动效以 120–220ms 的反馈、180–400ms 的场景过渡为默认起点；仅在对比、定位、路径变化等场景中帮助理解。允许用户关闭动画；支持 `prefers-reduced-motion`。没有强制滚动吸附、持续闪烁、滥用视差、拖拽才可达内容或必须等动画结束才可操作的设计。
+Use `120-220ms` micro-feedback and `180-400ms` transitions as starting points when motion aids orientation, comparison, or state tracking. Always honor `prefers-reduced-motion` and allow pause/stop controls. Reject forced scroll-snapping, infinite flashing, gratuitous parallax, drag-only access, or input locks waiting on animations.
 
-对照 WCAG 2.2 AA 的实用目标：普通文本 4.5:1、大文本 3:1、必要非文本控件 3:1；采用可见焦点、适当的标题层级、操作目标至少 24 CSS px（通常推荐 44px）并保留间距。320 CSS px 宽的正常页面不应需要横向滚动；表格、图表等二维内容允许合理的局部溢出处理。具体合规需要结合实际页面验证。
+Target practical WCAG 2.2 AA baselines: `4.5:1` contrast for normal text, `3:1` for large text and essential non-text controls, visible `:focus-visible` indicators, proper heading hierarchy, interactive targets >= `24 CSS px` (`44px` recommended) with spacing, and zero page-level horizontal overflow at `320 CSS px` (allow local scrolling for genuinely 2D tables or charts). Verify compliance against the rendered output.
 
-## 6. 不要让 WORLDSTATE 变成另一种套娃模板
+## 6. Never Turn WORLDSTATE into Another Template
 
-不是所有页面都需要星轨、等高线、荧光黄、巨大数字、斜切分割或英文坐标。不要重复写 `FIELD NOTES / 01` 之类的字样仅仅为了显得高级；索引必须与实际内容对应。不要把正文拆成大量卡片、三列等宽功能格、大圆角盒、通用 KPI 标牌、虚构指标或模糊的 CTA。真实的数据密集任务界面是例外，保留高效的表格和布局。
+Not every page needs orbital ellipses, chartreuse highlights, oversized numerals, diagonal slices, or `FIELD NOTES / 01` badges. Indices must correspond to real sections. Avoid collapsing prose into endless identical cards, three-column generic feature boxes, pill-badge KPIs, fabricated metrics, or vague CTAs. Data-dense operational apps are an explicit exception—keep efficient tables and controls intact.
 
-不限制 Agent 从其他视觉语言获得灵感，但需要创造一个针对当前内容的新的空间关系。图形服务内容，不反过来。
+## Cross-Media Note (V2)
 
-## 跨媒介补充（V2）
-
-以上字号、px、断点和 CSS 规则是 Web 起点。PPT、PDF、视频分别按各自输出画幅、观看距离、阅读时间重新设定。字体角色、颜色角色、边界与节点的语义可以共享；具体比例必须重新测试。时间设计见 [Motion](../mediums/motion/guide.md)，运动不是给静态构型强行加特效。跨媒介策略见 [cross-media](cross-media.md)。
+These pixel sizes, breakpoints, and CSS tokens are Web starting points. Slides, PDFs, and video must recalibrate type scale, stroke width, safe areas, frame dimensions, and pacing for viewing distance and format. Palette and node semantics transfer across mediums; ratios must always be re-tested. See [Motion](../mediums/motion/guide.md) and [Cross-Media Strategy](cross-media.md).

@@ -1,15 +1,15 @@
-# 示例 / 潮汐之间：观测手册
+# Example / Between Tides: Field Handbook
 
-这是编辑设计编排方案，不是已排版 PDF。
+This is an **editorial sequence specification, not a typeset PDF**.
 
-主命题：每个观测点都是一个局部视角，关系和边界让读者逐渐理解整体。使用同一编号体系、墨绿/纸色基础场和受控强调色。正文用实际材料填写；以下仅是结构示例。
+Visual thesis: every observation station offers one local perspective; relationships and boundaries let the reader assemble the whole system. Maintain one running index scheme, Ink/Paper ground alternation, and restrained accent roles. Replace placeholders with real prose and evidence; the outline below defines structural pacing only.
 
-1. 封面：单个观测坐标与开放轨迹，标题和真实署名保持清晰。
-2. 世界索引：文本目录、真实页码与可选拓扑图同页。
-3. 原点：阅读栏解释观测目的，图形一侧保留主要坐标。
-4. 边界：通过跨页色域与相邻段落对比两个真实条件；不要把正文裁成斜角。
-5. 共鸣：双域关系图与文字说明，说明哪些连接是已验证、哪些是假设。
-6. 方法与限制：回到静默单列，让必要细节、来源和限制容易查找。
-7. 地平：下一步或开放问题，留白与路径收束。若报告需要行动，给出真实后续链接，不做纯装饰终点。
+1. **Cover:** Single observation coordinate paired with an open trajectory; clear title and honest attribution.
+2. **World Index (Atlas):** Text table of contents with true page numbers and clickable links alongside an optional topology map.
+3. **Origin (Field Notes):** Narrow reading column stating observation purpose while keeping the primary coordinate anchored beside it.
+4. **Boundary (Faultline):** Contrasting spread fields and adjacent paragraphs comparing two real conditions—never clip body prose diagonally.
+5. **Resonance:** Dual-field relation figure paired with prose distinguishing verified links from open hypotheses.
+6. **Methodology & Limits (Quiet Field):** Calm single-column layout so essential caveats, citations, and edge limits are effortless to scan.
+7. **Horizon:** Concrete next steps or open questions closing with generous whitespace and a real follow-up link rather than empty ornament.
 
-页数、画幅、字体及分栏依真实文字量和阅读场景确定。逐页核对文字和真实书签后交付。
+Determine final page count, trim size, font stack, and column counts from real copy volume and reading medium. Verify copy, page numbers, bookmarks, and crop alignment page by page before final handoff. See [field-manual.html](field-manual.html) for a runnable print-ready HTML prototype using a non-default warm paper and blueprint palette.

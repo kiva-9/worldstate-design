@@ -1,31 +1,31 @@
-# 空间构型库 / Layout grammar
+# Spatial Pattern Library / Layout Grammar
 
-按内容选择并重新组合，不要每次全部使用，也不要固定出现顺序。构型是关系，不是组件皮肤。
+Select and recombine patterns from content relationships—never force every pattern into one project or lock them into a fixed sequence. Patterns represent structural relationships, not component skins.
 
-| 构型 | 空间逻辑 | 适合内容 | 窄屏转译 |
+| Pattern | Spatial Logic | Best Suited For | Narrow-Screen Translation |
 |---|---|---|---|
-| Atlas / 世界索引 | 不规则的拓扑节点连接到真实内容章节；同时存在明确列表 | 长专题、产品体系、作品集合、展览 | 带节点编号的垂直链接列表；装饰图降低密度或隐藏 |
-| Rift / 裂隙 | 两块文字场之间由狭长的倾斜高亮带隔开，裂隙传达转换或中间状态 | 前后状态、流程过渡、两种经验的差异 | 文本 → 横向短色带或 SVG → 文本，保持 DOM 阅读顺序 |
-| Resonance / 共鸣双域 | 两个中心各有独立等高线，靠近、相交或留有距离；旁边放对应说明 | 合作关系、对立或互补理念、跨领域连接 | 先显示短解释，再呈现共同关系图；长说明按序堆叠 |
-| Faultline / 地形断层 | 不同色域沿斜边或不规则边界相遇；重点词位于结构附近 | 主叙事转折、价值主张、时代变化 | 转为上下色域，不裁切任何文本 |
-| Field notes / 观测记录 | 小型编号和结构化元信息稳定锚定大块自由构图；正文使用阅读列 | 研究报告、长文、案例、策展说明 | 编号 → 标题 → 正文 → 图示，保留语义 |
-| Constellation / 坐标罗盘 | 主题节点围绕核心概念分布，连线表达关系而非装饰；附文本清单 | 能力体系、分类、价值观、研究方向 | 转为层级列表，保留图形作为摘要而非唯一导航 |
-| Transect / 横断面 | 一条贯穿区段的路径或等距节点，把不同阶段串成同一叙事 | 产品工艺、时间轴、用户旅程、方案实施 | 垂直有序列表；避免横向缩放到不可阅读 |
-| Quiet field / 静默区 | 让前一段的复杂构图退场，只留下单列文本、细线和充分留白 | 结论、关键说明、法律、安全与重要信息 | 保持单列，减少无意义上下空白 |
-| Horizon / 未闭合的末端 | 开放曲线伸向边缘或未知坐标；清楚标注真正的下一步 | 开放结尾、未来方向、联系/下一章节 | 简化轨迹与末端动作，保持按钮可见 |
+| **Atlas** | Irregular or topological node map linked to real sections, paired with an explicit list index | Long features, product suites, portfolios, exhibitions | Numbered vertical link list; simplify or hide decorative map |
+| **Rift** | Two text regions separated by a narrow, angled, or contrasting seam expressing transition | Before/after states, process shifts, contrasting perspectives | Prose -> compact horizontal band/SVG -> prose in natural DOM order |
+| **Resonance** | Two independent centers with distinct contours approaching or intersecting beside clear annotations | Partnerships, complementary or competing ideas, cross-domain links | Short summary first, then shared relation diagram; stack long notes |
+| **Faultline** | Contrasting color/surface fields meeting along an angled or stepped boundary near key claims | Narrative turning points, value contrasts, paradigm shifts | Stack fields cleanly top-to-bottom without clipping any text |
+| **Field Notes** | Small coordinate IDs and structured metadata anchoring an asymmetric layout and clean reading rail | Research reports, essays, case studies, curatorial notes | ID -> heading -> prose -> figure in clean semantic order |
+| **Constellation** | Topic nodes arranged around a central concept with meaningful connecting edges plus a text index | Capability systems, taxonomies, values, research tracks | Hierarchical list with diagram kept as visual summary, not sole nav |
+| **Transect** | Continuous linear path or stepped station markers threading sequential stages into one narrative | Industrial processes, timelines, user journeys, rollouts | Vertical ordered list; never shrink horizontal tracks until illegible |
+| **Quiet Field** | Complex preceding geometry clears away into a single narrow column, hairlines, and generous breathing room | Conclusions, methodology limits, legal/safety notices | Keep single column; trim excessive empty vertical spacing |
+| **Horizon** | Unclosed path extending toward a boundary or open coordinate paired with a real next step | Open conclusions, future roadmaps, contact or next chapter | Simplify path and keep primary action visible |
 
-## 示例：如何迁移到不同主题
+## Translating Patterns Across Domains
 
-- 工业技术解决方案：原料 → 工艺 → 性能 → 应用，可以用横断面展现实际过程、地形断层对比工艺选择、单列精确参数区域和常规询盘 CTA。若客户有品牌规范，保留品牌主色。不要用虚构的科学图形冒充技术证据。
-- 个人作品集：地图节点指向项目，裂隙用来组织设计限制和突破，作品以足够大的真实图像呈现，末端提供真实联系方法。不需要全部采用深底。
-- 软件产品介绍：首屏明确产品用途和主操作；后续用双域展现用户问题和产品机制，真实截图与数据替代空泛抽象图形。实际应用内的表单与操作界面不必实验化。
-- 数字杂志：稳定的章节元信息、长文阅读列与场景性色面交替；引语可以成为一个空间节点；地图目录是可选入口。避免把阅读拆成分页幻灯片。
+- **Industrial / Engineering Solution:** Raw material -> processing -> performance -> application using a Transect for process flow, Faultline to compare manufacturing tradeoffs, a crisp single-column spec block, and a predictable inquiry CTA. Keep client brand colors; never pass decorative curves off as lab test data.
+- **Personal Portfolio:** Atlas index pointing to real projects, Rift framing constraints vs. breakthroughs, large legible project imagery, and direct contact links at Horizon. Light or mixed grounds work as well as dark grounds.
+- **Software Product Page:** Clear hero value statement and primary action first; Resonance fields explaining user pain vs. mechanism; real product screenshots and metrics replacing generic abstract art. Keep in-app forms and workflows conventional.
+- **Digital Magazine / Monograph:** Persistent chapter metadata alternating between long-form reading columns and atmospheric scene fields; pull-quotes anchored along column seams; optional map index without fragmenting long reading into slide decks.
 
-## 从构型到实现
+## From Pattern to Implementation
 
-1. 先写正常语义文档顺序，再用 CSS Grid 改变桌面构图；移动端自然恢复阅读顺序。
-2. 剪裁只用于背景层和装饰层；所有重要内容放在未剪裁的网格区。
-3. SVG `viewBox` 自适应容器，使用 `vector-effect="non-scaling-stroke"` 在必要时维持线宽。不要用固定像素定位大段正文。
-4. 选择跨章节一致的导航与 CTA，不把每个区块变成一种陌生的交互方式。
+1. Author clean semantic HTML in true reading order first, then shape desktop composition with CSS Grid/Flex so mobile naturally collapses into logical flow.
+2. Apply CSS `clip-path` or diagonal shapes strictly to background/decorative layers—keep all essential text inside unclipped grid tracks.
+3. Size SVGs via `viewBox` with `vector-effect="non-scaling-stroke"` when stroke consistency matters; never hardcode pixel positions for long paragraphs.
+4. Keep primary navigation and CTAs consistent across sections rather than inventing new interaction idioms in every band.
 
-V2：可在 PPT、文档、视频中使用相同语义构型，但要按媒介重新编排，不照搬网页网格。若存在动态变化，阅读 [时间构型库](temporal-patterns.md)，选择符合语义的动作和静态等价。
+V2: The same semantic patterns apply to Slides, Editorial PDFs, and Motion—re-compose natively for each medium's proportions and viewing time rather than copying web grids. When state changes over time, also read [Temporal Pattern Library](temporal-patterns.md).

@@ -1,22 +1,31 @@
-# 质量门 / Review and iteration
+# Review Gate / Quality & Iteration
 
-不要只看代码、提示词或渲染日志。渲染初稿后看真实输出；记录具体问题并修正。优先级：事实和功能 → 无障碍与可读性 → 信息层次 → 构图及节奏 → 精细度。
+Never rely solely on source code, design prompts, or build logs. Render the initial build, inspect the actual output, log concrete issues, and revise. Priority order: **Facts & Functionality -> Accessibility & Legibility -> Information Hierarchy -> Spatial & Temporal Rhythm -> Craft Detail**.
 
-## 共用检查
+## Binary Pass-Fail Gate
 
-- 所有内容、引文、图例、数字、单位和视觉隐喻准确。客户品牌、原有信息与必要功能未被改坏。
-- 每个宏观构图都可指出一个语义理由。去掉颜色和装饰依然能理解内容。主焦点明确，文字没有撞线、截断或被图形覆盖。
-- 色彩不承担唯一的区分；正文对比、字号、间距足够。术语与编号真实可解释。
-- 静态关键帧是完整构图。打开动画有明确价值，关闭后仍能阅读与操作。
-- 不能把所有区块换成大字 + 渐变 + 圆角卡片，也不能反过来强迫所有列表采用非对称几何。变化由语义决定。
+Verify every applicable item before final delivery; resolve any failing check prior to handoff:
 
-## 媒介专项
+- [ ] **Truth, Brand & Functionality Intact:** All copy, numbers, units, legends, links, brand assets, and core user flows work accurately without fabricated data or altered claims.
+- [ ] **Non-Decorative Form Test:** Stripping away theme colors and geometric ornament leaves clear hierarchy, boundaries, and reading order; text never collides with lines, clips, or gets covered.
+- [ ] **Static & Reduced-Motion Equivalence:** Animation adds clear explanatory or feedback value; disabling motion (`prefers-reduced-motion`) leaves all content readable and all flows operable.
+- [ ] **Zero Overflow & Clipping Across Widths:** Desktop, tablet, and narrow mobile widths (e.g., `390px` and `320px`) show zero unintended horizontal scrolling and keep controls usable.
+- [ ] **Focus, Keyboard & Contrast Baseline:** Interactive controls expose visible `:focus-visible` states, keyboard reachability, and adequate target sizes; color never acts as the sole differentiator, and contrast stays legible.
+- [ ] **Real Rendered Inspection & Revision:** Inspected rendered frames/pages directly (for Web/HTML deliverables, run [audit_web.py](../scripts/audit_web.py) for multi-width screenshots, overflow, anchors, and reduced motion; for bundled examples, run [check_examples.py](../scripts/check_examples.py)) and completed at least one targeted revision pass.
+- [ ] **Honest Scope Disclosure:** Final handoff states exact deliverables, checks actually executed, and unverified areas without fake numerical scores or overclaimed compliance.
 
-- Web：至少桌面、平板、320–390px；焦点、键盘、链接、触控、重排、减少动态、无 JS/异常状态。动效检查快速重复操作、反向、暂停、离屏、低性能条件。
-- Slides：实际在目标宽高比渲染所有页，查文本/图形裁切、投影可读性、图表精度、顺序及演讲节奏；必要时输出无动效静态版本。
-- Editorial：逐页渲染、检查分页、孤行、页码、目录和书签、图片/字体嵌入及可搜索文字；印刷和屏幕版本分别检查。
-- Motion：起始、中点、动作峰值、切点前后及结束，抽样检查连续画面并播放完整输出；验证时长、fps、画幅、压缩、字幕、音轨、重复播放和色彩。确定性导出需重复检查同一时刻画面一致。UI 动效不必导出视频。
+## Shared Rules
 
-## 交付说明的最低要求
+- Never replace every section with oversized headings, gradients, and rounded cards—and conversely never force standard data tables into experimental geometry. Let semantics drive variation.
+- Indices, coordinates, and labels must map 1:1 to real sections or data.
 
-写明实际输出、执行过的验证与失败/未验证项。不要用“设计评分 98/100”之类的虚构数字证明质量，不要仅依据截图尺寸就宣称可访问性完全合规。专业渲染器或目标软件不在环境时，保留源文件和可行的预览，明确需要补做的检查。
+## Medium-Specific Checks
+
+- **Web:** Inspect desktop, tablet, and `320-390px` mobile; test focus, keyboard navigation, anchor links, touch targets, reflow, `prefers-reduced-motion`, and non-JS/error states (`python3 scripts/audit_web.py --target <path_or_url> --out-dir <dir>`). For interactive motion, stress-test rapid re-triggering, reversal, pause, background tabs, and constrained hardware.
+- **Slides:** Render every slide at target aspect ratio (convert `.pptx` via LibreOffice to PDF/PNGs and inspect page by page), checking font fallback, clipping, projection legibility, data accuracy, speaker pacing, and static/print fallbacks.
+- **Editorial:** Render every page and export PDF (use `--print-pdf` with CSS Paged Media where applicable), inspecting page breaks, widows/orphans, page numbers, TOC/bookmarks, embedded fonts, and selectable text for both screen and print editions.
+- **Motion:** Sample start, midpoint, action peaks, transitions, and holds, and watch full playback of rendered video; check duration, fps, framing, compression, captions, audio levels, loop seams, and color. Verify deterministic exports reproduce byte-identical keyframes. Do not export routine UI microinteractions as video.
+
+## Minimum Delivery Disclosure
+
+Report concrete outputs produced, verification commands/inspections run, and any failed or unverified checks. Never cite invented quality scores (such as "Design score 98/100") or declare full WCAG compliance solely from screenshot dimensions. When target renderers or desktop apps are missing from the environment, deliver complete source files and explicitly list remaining verification steps.

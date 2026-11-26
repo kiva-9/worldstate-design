@@ -1,14 +1,14 @@
-# 跨媒介迁移 / One system, many expressions
+# Cross-Media Strategy / One System, Many Expressions
 
-一个项目建立一份共享设计语法，而不是让所有媒体截图看起来相同。保持命题、概念词汇、信息层级、品牌角色、对象 ID、关系语法和主要色彩角色；对每种媒介重排尺寸、内容密度、阅读时间和输入方式。
+Build one shared design grammar per project rather than forcing screenshots across mediums to look identical. Keep the central thesis, terminology, information hierarchy, brand roles, object IDs, relationship rules, and core palette roles consistent; adapt dimensions, density, reading time, and input mechanics to each medium.
 
-| 保持一致 | 随媒介变化 |
+| Keep Consistent | Adapt by Medium |
 |---|---|
-| 主视觉命题、语义映射、标注语言 | Web 的响应式与交互；Slides 的远距离阅读；PDF 的分页；视频的时长与运动 |
-| 对象与事实、数据源、单位、关系 | 图表标注密度、标题长度、分段方法 |
-| 字体角色、色彩角色、线型与节点 | 实际字号、线宽、安全区域、画幅、色彩空间 |
-| 重要锚点与信息顺序 | 导航入口、转场、静态备选、播放控制 |
+| Visual thesis, semantic mapping, labeling taxonomy | Web responsiveness & input; Slides viewing distance; PDF pagination; Video duration & pacing |
+| Facts, objects, data sources, units, relationships | Chart annotation density, headline length, segmentation |
+| Type roles, color roles, line & node vocabulary | Actual point/pixel sizes, stroke weights, safe margins, aspect ratio, color space |
+| Core anchors and narrative order | Navigation controls, transitions, static fallbacks, playback transport |
 
-典型转换：一个「潮汐监测」主题中，网页让读者点开站点并查看数据，演示稿通过四帧逐步解释监测关系，报告保留方法、限制和完整图表，视频让同一个站点坐标穿过时间变化。所有媒介使用一致的地理事实与单位。不能把装饰的海浪直接解释为实测潮位。
+Example translation: in a "Tidal Monitoring" project, the website lets readers inspect individual stations and datasets, a 4-slide deck steps through the monitoring mechanism across shared coordinates, the technical report preserves methodology, limits, and full tables, and a short video tracks one station coordinate through changing conditions. Every artifact shares the same geographic facts and units—never turn decorative waves into fabricated tide measurements.
 
-交付前检查各媒介是否共享含义而不只是色板。避免将长文档直接导成幻灯片、将幻灯片逐页播放当作完成的视频、将桌面网页截图当移动界面。若项目需要多个产物，先定共用 tokens 和场景表，再分别实现和验证。
+Before delivery, verify that every medium shares meaning rather than just a color palette. Never export a long report straight into slides, stitch static slide exports together and call it finished motion graphics, or pass desktop web screenshots off as mobile UI. Define shared tokens and a scene map upfront, then build and review each deliverable natively.

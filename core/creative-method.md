@@ -1,40 +1,40 @@
-# 创作方法 / 从语义到空间和时间
+# Creative Method / From Semantics to Space and Time
 
-## 先确定内容的物理规律
+## Start with the Physics of the Content
 
-把材料拆成：对象、属性、关系、变化、证据、观点和行动。判断这些关系能否通过位置、大小、方向、距离、密度、包围、遮挡、连续性或时间来表达。例：两种工艺的对照可以用共享坐标的并列断面，而不是两张内容随机排列的卡片；真正的时间变化可以在时间轴上出现，而不是无意义的数字滚动。
+Break the source material into objects, attributes, relationships, changes, evidence, claims, and actions. Ask how those relationships can be expressed through position, scale, direction, distance, density, containment, overlap, continuity, or time. For example, two manufacturing processes can share a coordinate baseline across parallel transects instead of sitting in unrelated cards; a genuine sequence over time belongs on an explicit timeline rather than decorative counter animations.
 
-设计命题不是“高级感、未来感、极简”。它必须写明视觉结构与真实内容的对应关系，并有一个贯穿作品的规则。
+A design thesis is never "premium, futuristic, minimal." It must state the concrete mapping between visual structure and real content, plus one rule carried consistently across the piece.
 
-| 语义 | 空间操作 | 时间操作（可选） |
+| Semantic Relationship | Spatial Operation | Temporal Operation (Optional) |
 |---|---|---|
-| 差异、边界、跨越 | 分域、切面、断层 | 边界揭开或移动，呈现前后状态 |
-| 聚合、协作、影响 | 节点、共同边、邻近关系 | 路径连接或域相交，保留独立对象 |
-| 层级、深入、分析 | 嵌套、焦点、不同尺度 | 在可识别锚点上聚焦、切换尺度 |
-| 演进、过程、因果 | 路径、序列、真实时间轴 | 沿顺序推进，不把相关性冒充因果 |
-| 选择、分支、不确定 | 分叉、未闭合轮廓、留白 | 多条可能路径，明示假设与未知 |
-| 强调、结论 | 单一视觉焦点、静默 | 短暂进入后停稳，让阅读完成 |
+| Difference, boundary, crossing | Separate regions, cross-section, faultline | Reveal or shift a boundary to compare before/after states |
+| Convergence, collaboration, influence | Nodes, shared edges, proximity | Connect paths or intersect fields while keeping subjects distinct |
+| Hierarchy, drill-down, analysis | Nesting, focal scale contrast | Zoom or shift focus around a recognizable anchor |
+| Progression, process, causality | Path, sequence, true timeline | Advance in real order without misrepresenting correlation as cause |
+| Choice, branching, uncertainty | Forks, unclosed contours, open space | Diverge along possible paths while marking assumptions |
+| Emphasis, conclusion | Single focal anchor, quiet field | Settle cleanly into stillness so reading completes |
 
-## 建立原创性，不以复杂度衡量
+## Build Originality Without Adding Noise
 
-- 从同一信息尝试不同构图：分域、连续空间、中心与外围、切面或网格。检查可读性后再挑选。对于动效，先做静态关键帧，再设计连续运动。
-- 保留一到两个能识别全篇的系统性特征，例如重复的坐标轴、同一排版基线或一个有含义的节点。其余变化随内容而生。
-- 如果作品无须动效，静态本身就是一种时间选择。不要为了展示技能增加多余的演出。
-- 反向检查：去掉装饰后若仍是无差异的组件阵列，说明内容结构还没进入布局；如果必须把文字读完才知道图形表达什么，改进标注或删除图形。
-- 新鲜感可以来自尺度反差、结构留白、跨页/跨镜头延续、非线性索引、同一对象的状态演化，也可来自简洁的反差。不是要求每个部分都惊艳。
+- Test multiple spatial arrangements for the same content: divided fields, continuous space, center-and-periphery, cross-sections, or strict grids. Pick based on clarity. For motion, validate static keyframes first before building interpolation.
+- Keep one or two system-wide signatures—such as a recurring coordinate baseline, a shared margin rail, or a persistent anchor node—and let everything else respond to the specific scene.
+- If a piece has no meaningful change over time, stillness itself is a temporal choice. Never stage motion just to prove capability.
+- Reverse check: strip away styling—if only uniform widget rows remain, structure has not entered the layout yet. If a reader must finish the entire paragraph before the diagram makes sense, label the graphic clearly or remove it.
+- Distinctiveness comes equally from scale contrast, deliberate negative space, cross-page continuity, non-linear indexing, state evolution of a single object, or disciplined restraint—not from making every section busy.
 
-## 创作简报（内部使用）
+## Internal Creative Brief (Only Output When Requested)
 
 ```text
-受众 / 使用场景：
-主要内容 / 不可改动事实：
-主操作或核心观点：
-一个视觉命题：
-可重复的空间规则：
-各场景的差异：
-运动的语义与节奏：
-必须保留的常规操作 / 静态等价：
-最终格式及验证方式：
+Audience & context:
+Core content & non-negotiable facts:
+Primary user action or central argument:
+One-sentence visual thesis:
+Repeatable spatial rule:
+How consecutive scenes differ:
+Motion semantics & pacing (if applicable):
+Required standard interactions & static fallback:
+Target deliverable format & verification plan:
 ```
 
-仅用户真正需要时才输出简报；默认完成设计及实现，不把规划当最终结果。
+Output this brief only when the user asks for planning first; by default, move directly into building and verifying the real deliverable.

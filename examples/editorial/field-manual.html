@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ridge Station Field Manual · WORLDSTATE Editorial Example</title>
+  <style>
+    /* Non-default WORLDSTATE editorial palette: Warm Ivory, Slate Ink, Terracotta & Blueprint */
+    :root {
+      --paper: #FAF8F4;
+      --stone: #EDE8DF;
+      --ink: #1C2430;
+      --muted: #4A5565;
+      --terracotta: #B84A27;
+      --blueprint: #2B5B7C;
+      --rule: #D5CEC2;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: Georgia, Cambria, "Times New Roman", serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --measure: 62ch;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 1rem/1.68 var(--sans);
+      overflow-wrap: break-word;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    img, svg { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 4px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      transform: translateY(-200%);
+      background: var(--ink);
+      color: var(--paper);
+      padding: .6rem 1rem;
+      font: 600 .85rem/1 var(--sans);
+      text-decoration: none;
+      z-index: 20;
+    }
+    .skip:focus { transform: translateY(0); }
+
+    .mono {
+      font: 600 .74rem/1.5 var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: .85rem clamp(1.25rem, 4vw, 4rem);
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+    }
+    .toolbar-id { color: var(--blueprint); }
+    .toolbar-actions { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      padding: .55rem 1rem;
+      min-height: 44px;
+      font: 600 .85rem/1.2 var(--sans);
+      cursor: pointer;
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .btn:hover { background: var(--terracotta); border-color: var(--terracotta); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      padding: .55rem .9rem;
+      min-height: 44px;
+      border: 1px solid var(--rule);
+      font: 600 .85rem/1.2 var(--sans);
+    }
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    .sheet {
+      width: min(1040px, 100%);
+      margin: 0 auto;
+      padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3.5rem) 5rem;
+    }
+
+    /* Cover block */
+    .cover {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      padding-bottom: 2.75rem;
+      border-bottom: 2px solid var(--ink);
+      align-items: end;
+    }
+    .cover-kicker { color: var(--terracotta); margin-bottom: 1rem; }
+    .cover h1 {
+      font: 800 clamp(2.1rem, 4.8vw, 3.6rem)/1.08 var(--sans);
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+    .cover-lead {
+      margin-top: 1.25rem;
+      font: 400 1.05rem/1.75 var(--serif);
+      color: var(--muted);
+      max-width: 52ch;
+    }
+    .cover-meta {
+      border-left: 2px solid var(--blueprint);
+      padding-left: 1.15rem;
+      display: grid;
+      gap: .65rem;
+      font-size: .88rem;
+    }
+    .cover-meta dt { color: var(--muted); font: 600 .72rem/1.3 var(--mono); letter-spacing: .08em; }
+    .cover-meta dd { margin: 0; font-weight: 600; }
+
+    /* Atlas Index */
+    .atlas-toc {
+      margin-top: 2.5rem;
+      padding-bottom: 2.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .atlas-toc h2 {
+      font: 700 1rem/1.4 var(--sans);
+      margin-bottom: 1.1rem;
+      color: var(--blueprint);
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .85rem 2rem;
+    }
+    .toc-list a {
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: .75rem;
+      padding: .75rem .6rem;
+      min-height: 44px;
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none;
+      transition: background-color 150ms var(--ease);
+    }
+    .toc-list a:hover { background: var(--stone); }
+    .toc-num { color: var(--terracotta); }
+    .toc-title { font-weight: 700; }
+    .toc-page { color: var(--muted); font: 500 .75rem/1 var(--mono); }
+
+    /* Sections */
+    .section {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section:last-of-type { border-bottom: 0; }
+
+    /* Field Notes two-track layout */
+    .field-grid {
+      display: grid;
+      grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+    .field-rail {
+      border-top: 2px solid var(--ink);
+      padding-top: .85rem;
+    }
+    .field-rail .mono { color: var(--terracotta); }
+    .field-rail h2 {
+      margin-top: .5rem;
+      font: 750 1.45rem/1.22 var(--sans);
+      letter-spacing: -.02em;
+    }
+    .field-facts {
+      margin-top: 1.1rem;
+      font-size: .86rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .prose {
+      font: 400 1.03rem/1.82 var(--serif);
+      max-width: var(--measure);
+    }
+    .prose p + p { margin-top: 1.15em; }
+    .callout {
+      margin-top: 1.4rem;
+      padding: 1rem 1.2rem;
+      background: var(--stone);
+      border-left: 3px solid var(--blueprint);
+      font-size: .94rem;
+      line-height: 1.68;
+      max-width: var(--measure);
+    }
+
+    /* Transect linear diagram */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .section-head h2 {
+      font: 750 clamp(1.45rem, 2.8vw, 2rem)/1.2 var(--sans);
+      letter-spacing: -.025em;
+    }
+    .figure-frame {
+      background: var(--stone);
+      border: 1px solid var(--rule);
+      padding: clamp(.9rem, 2.2vw, 1.5rem);
+      margin-bottom: 1.75rem;
+    }
+    .figure-caption {
+      margin-top: .75rem;
+      font-size: .84rem;
+      color: var(--muted);
+    }
+    .steps-row {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .steps-row li {
+      border-top: 2px solid var(--blueprint);
+      padding-top: .8rem;
+    }
+    .steps-row h3 { font-size: 1rem; margin: .35rem 0 .45rem; }
+    .steps-row p { font-size: .9rem; color: var(--muted); line-height: 1.58; }
+
+    /* Faultline comparison */
+    .fault-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .fault-panel {
+      border: 1px solid var(--rule);
+      padding: 1.35rem 1.4rem;
+      background: var(--paper);
+    }
+    .fault-panel.routine { border-top: 4px solid var(--blueprint); }
+    .fault-panel.fault { border-top: 4px solid var(--terracotta); }
+    .fault-panel h3 { font-size: 1.15rem; margin: .45rem 0 .85rem; }
+    .fault-panel ul {
+      padding-left: 1.15rem;
+      display: grid;
+      gap: .6rem;
+      font-size: .95rem;
+      line-height: 1.62;
+    }
+
+    /* Quiet Field */
+    .quiet-box {
+      background: var(--stone);
+      border-top: 2px solid var(--ink);
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    }
+    .quiet-box .mono { color: var(--blueprint); }
+    .quiet-box h2 {
+      margin: .5rem 0 1rem;
+      font: 750 1.5rem/1.25 var(--sans);
+    }
+    .return-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 1.25rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .doc-footer {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .cover, .toc-list, .field-grid, .fault-grid { grid-template-columns: minmax(0, 1fr); }
+      .steps-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cover-meta { border-left: 0; border-top: 2px solid var(--blueprint); padding-left: 0; padding-top: .9rem; }
+    }
+    @media (max-width: 480px) {
+      .steps-row { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @page {
+      size: A4;
+      margin: 18mm 16mm;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      html { scroll-behavior: auto; }
+      body { background: #FFFFFF; font-size: 10.5pt; line-height: 1.6; }
+      .sheet { width: 100%; max-width: none; padding: 0; }
+      .cover, .figure-frame, .fault-panel, .quiet-box, .callout { break-inside: avoid; }
+      h1, h2, h3 { break-after: avoid; }
+      p, li { orphans: 3; widows: 3; }
+      a[href^="#"] { text-decoration: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to manual</a>
+
+  <div class="toolbar no-print">
+    <span class="mono toolbar-id">WORLDSTATE / EDITORIAL STUDY · FM-04</span>
+    <div class="toolbar-actions">
+      <a class="btn-ghost" href="#toc">Contents</a>
+      <button type="button" class="btn" id="printBtn">Print / Export PDF</button>
+    </div>
+  </div>
+
+  <main id="main" class="sheet">
+    <header class="cover">
+      <div>
+        <div class="mono cover-kicker">FIELD MANUAL · NON-DEFAULT PALETTE EXAMPLE</div>
+        <h1>Ridge Station Field Manual</h1>
+        <p class="cover-lead">An editorial prototype built without the default dark palette or orbital motifs—relying instead on warm ivory paper, disciplined column measure, a stepped inspection transect, and print-ready CSS pagination rules.</p>
+      </div>
+      <dl class="cover-meta">
+        <div><dt>DOCUMENT ID</dt><dd>FM-04 / REV 2.1</dd></div>
+        <div><dt>FORMAT</dt><dd>A4 Print &amp; Responsive Web</dd></div>
+        <div><dt>DATA STATUS</dt><dd>Conceptual study (no real telemetry)</dd></div>
+      </dl>
+    </header>
+
+    <nav id="toc" class="atlas-toc" aria-label="Manual contents">
+      <h2 class="mono">INDEX / MANUAL SECTIONS (04)</h2>
+      <ol class="toc-list">
+        <li><a href="#sec-01"><span class="mono toc-num">01</span><span class="toc-title">Site Conditions &amp; Reading Grid</span><span class="toc-page">P.01</span></a></li>
+        <li><a href="#sec-02"><span class="mono toc-num">02</span><span class="toc-title">Inspection Transect &amp; Stations</span><span class="toc-page">P.02</span></a></li>
+        <li><a href="#sec-03"><span class="mono toc-num">03</span><span class="toc-title">Routine Check vs. Fault Isolation</span><span class="toc-page">P.03</span></a></li>
+        <li><a href="#sec-04"><span class="mono toc-num">04</span><span class="toc-title">Safety Boundaries &amp; Scope</span><span class="toc-page">P.04</span></a></li>
+      </ol>
+    </nav>
+
+    <section id="sec-01" class="section field-grid" aria-labelledby="h-01">
+      <aside class="field-rail">
+        <div class="mono">01 / FIELD NOTES</div>
+        <h2 id="h-01">Keep dense manuals calm and scannable</h2>
+        <p class="field-facts">The margin rail carries chapter indices and scope constraints while the reading column stays near 62 characters—never compressing procedures into tilted cards.</p>
+      </aside>
+      <div>
+        <div class="prose">
+          <p>Technical field manuals succeed when retrieval and sustained reading stay effortless. Under operational pressure, typography, steady baselines, and crisp 1px borders carry more authority than heavy saturated color fields.</p>
+          <p>This Warm Paper &amp; Blueprint palette pairs deep slate ink (<code>#1C2430</code>) with warm ivory paper (<code>#FAF8F4</code>), reserving blueprint blue for ordinary sequence flow and terracotta strictly for warning thresholds and fault isolation.</p>
+        </div>
+        <aside class="callout">
+          <strong>Pagination rule:</strong> When exporting to PDF, <code>@page</code> establishes <code>18mm × 16mm</code> A4 margins while <code>break-inside: avoid</code> keeps figures and comparison panels intact across page boundaries.
+        </aside>
+      </div>
+    </section>
+
+    <section id="sec-02" class="section" aria-labelledby="h-02">
+      <div class="section-head">
+        <div>
+          <div class="mono" style="color:var(--blueprint)">02 / TRANSECT</div>
+          <h2 id="h-02">Four-Station Inspection Sequence</h2>
+        </div>
+        <span class="mono" style="color:var(--muted)">SCHEMATIC · NOT MEASURED DATA</span>
+      </div>
+
+      <figure class="figure-frame">
+        <svg viewBox="0 0 860 210" role="img" aria-labelledby="figTitle figDesc">
+          <title id="figTitle">Four-station inspection transect schematic</title>
+          <desc id="figDesc">Conceptual stepped profile connecting ST-01 Entry, ST-02 Power Box, ST-03 Sensor Mast, and ST-04 Log Archive without real elevation measurements.</desc>
+          <path d="M40 165 H820" stroke="#D5CEC2" stroke-width="1"/>
+          <path d="M40 115 H820 M40 65 H820" stroke="#D5CEC2" stroke-width="1" stroke-dasharray="4 6"/>
+          <path d="M70 155 L260 155 L295 115 L490 115 L535 55 L745 55 L790 85" fill="none" stroke="#2B5B7C" stroke-width="2.5"/>
+          <g fill="#1C2430" font-family="ui-monospace,monospace" font-size="11">
+            <line x1="90" y1="155" x2="90" y2="180" stroke="#1C2430" stroke-width="1"/>
+            <circle cx="90" cy="155" r="5" fill="#FAF8F4" stroke="#2B5B7C" stroke-width="2.5"/>
+            <text x="90" y="196" text-anchor="middle">ST-01 ENTRY</text>
+
+            <line x1="330" y1="115" x2="330" y2="180" stroke="#1C2430" stroke-width="1"/>
+            <circle cx="330" cy="115" r="5" fill="#FAF8F4" stroke="#2B5B7C" stroke-width="2.5"/>
+            <text x="330" y="196" text-anchor="middle">ST-02 POWER</text>
+
+            <line x1="570" y1="55" x2="570" y2="180" stroke="#1C2430" stroke-width="1"/>
+            <circle cx="570" cy="55" r="6" fill="#B84A27" stroke="#1C2430" stroke-width="1.5"/>
+            <text x="570" y="196" text-anchor="middle">ST-03 MAST</text>
+
+            <line x1="775" y1="85" x2="775" y2="180" stroke="#1C2430" stroke-width="1"/>
+            <rect x="770" y="80" width="10" height="10" fill="#2B5B7C"/>
+            <text x="775" y="196" text-anchor="middle">ST-04 ARCHIVE</text>
+          </g>
+        </svg>
+        <figcaption class="figure-caption">Figure 2.1: Conceptual stepped transect threading four inspection checkpoints without orbital motifs. Heights illustrate sequence structure only and are not field survey measurements.</figcaption>
+      </figure>
+
+      <ol class="steps-row">
+        <li>
+          <span class="mono" style="color:var(--blueprint)">STAGE 01</span>
+          <h3>Entry Seal Check</h3>
+          <p>Log arrival timestamp, inspect enclosure latches, and record operator ID before opening housing.</p>
+        </li>
+        <li>
+          <span class="mono" style="color:var(--blueprint)">STAGE 02</span>
+          <h3>Power Bus Inspection</h3>
+          <p>Verify breaker state and dry terminal seals; never probe exposed buses before isolating power.</p>
+        </li>
+        <li>
+          <span class="mono" style="color:var(--terracotta)">STAGE 03</span>
+          <h3>Mast &amp; Guy Alignment</h3>
+          <p>Check tension wires and sensor level marks; escalate immediately to Fault Isolation if anchors shift.</p>
+        </li>
+        <li>
+          <span class="mono" style="color:var(--blueprint)">STAGE 04</span>
+          <h3>Archive &amp; Sign-Off</h3>
+          <p>Sync checksum snapshot, log anomalies, and schedule the next routine inspection date.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="sec-03" class="section" aria-labelledby="h-03">
+      <div class="section-head">
+        <div>
+          <div class="mono" style="color:var(--terracotta)">03 / FAULTLINE</div>
+          <h2 id="h-03">Routine Verification vs. Fault Isolation</h2>
+        </div>
+      </div>
+
+      <div class="fault-grid">
+        <article class="fault-panel routine">
+          <div class="mono" style="color:var(--blueprint)">CONDITION A · ROUTINE</div>
+          <h3>Normal Inspection Boundaries</h3>
+          <ul>
+            <li>Leave primary supply live while reading passive status indicators and local buffered logs.</li>
+            <li>Brush dust from solar panels and vent screens without directing high-pressure water at seals.</li>
+            <li>Compare every reading against factory units and timestamps rather than estimating drift.</li>
+          </ul>
+        </article>
+        <article class="fault-panel fault">
+          <div class="mono" style="color:var(--terracotta)">CONDITION B · ISOLATION</div>
+          <h3>Mandatory Lockout Triggers</h3>
+          <ul>
+            <li>If moisture ingress, frayed ground braid, or loose mast anchors appear, trip the main bypass at once.</li>
+            <li>Attach a physical lockout tag and document the failure point before attempting any re-energization.</li>
+            <li>Flag station state as "Pending Verification" and hand off numbered step logs to the next shift.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="sec-04" class="section" aria-labelledby="h-04">
+      <div class="quiet-box">
+        <div class="mono">04 / QUIET FIELD</div>
+        <h2 id="h-04">Safety Boundaries &amp; Example Scope</h2>
+        <div class="prose">
+          <p>Closing conclusions settle into a calm single-column container free of visual clutter. This HTML file demonstrates semantic markup, CSS Paged Media print preparation, and a neutral non-default color system; commercial offset print runs requiring CMYK separation or complex mathematical typesetting should be compiled and proofed through Typst, WeasyPrint, or prepress checks.</p>
+        </div>
+        <a class="return-link" href="#toc">Return to manual contents ↑</a>
+      </div>
+    </section>
+
+    <footer class="doc-footer mono">
+      <span>WORLDSTATE / EDITORIAL EXAMPLE · WARM PAPER PALETTE</span>
+      <span>SELF-CONTAINED OFFLINE HTML</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const btn = document.getElementById('printBtn');
+      if (btn) btn.addEventListener('click', () => window.print());
+    })();
+  </script>
+</body>
+</html>

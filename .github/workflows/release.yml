@@ -42,6 +42,8 @@ jobs:
               "LICENSE",
               "examples/web/atlas.html",
               "examples/motion/motion-lab.html",
+              "examples/editorial/field-manual.html",
+              "examples/slides/deck-preview.html",
           ]
           missing_or_empty = []
           for rel in required_files:
@@ -65,8 +67,9 @@ jobs:
           if not re.search(r"(?m)^description:\s*\S+", fm):
               raise SystemExit("SKILL.md frontmatter must declare a non-empty 'description'")
 
-          for script in ["scripts/check_examples.py", "scripts/render_motion.py"]:
-              py_compile.compile(str(root / script), doraise=True)
+          scripts = sorted((root / "scripts").glob("*.py"))
+          for script in scripts:
+              py_compile.compile(str(script), doraise=True)
 
           md_files = sorted(
               p for p in root.rglob("*.md")

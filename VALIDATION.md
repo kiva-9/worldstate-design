@@ -1,19 +1,19 @@
-# Validation / 验证记录 — V2.0.0
+# Validation / 验证记录 — V2.1.0
 
 ## What was tested / 已测试
 
-- **Web + Motion HTML:** Chromium via Playwright at 1440, 768, 390 and 320 CSS pixels. Document width matched viewport width; Web fragment links resolved; Motion chapter selection and current time matched. No page errors were observed during these checks. / 两个 HTML 示例在四种宽度下没有页面级横向溢出，网页锚点与动效章节导航正常，测试过程未发现页面脚本异常。
-- **Motion controls:** play, pause, seeking by chapter during playback, reduced-motion preference changes, disabled continuous playback under reduced motion, and matching selected frame and time slider. / 播放、暂停、播放途中切换章节、动态减少模式及时间轴状态一致性检查通过。
-- **Determinism:** PNG screenshots at 7.5 seconds were byte-identical after seeking away and back within one browser session. / 同一浏览器会话内，跳转前后的 7.5 秒关键帧截图字节一致。
-- **Visual review:** sampled scene starts, motion peaks and holds across the four scenes; desktop and mobile screenshots inspected. Improved the timeline contrast over pale color fields and fixed reduced-motion slider alignment. / 检查四幕的起始、动作峰值、停稳关键帧及桌面和移动端截图，改进浅色区域时间轴的辨识度，修复减少动态模式的时间轴对齐。
+- **All 4 offline HTML examples (`check_examples.py`):** Ran via Playwright with automatic local Chrome/Chromium discovery at `1440`, `768`, `390`, and `320` CSS pixels across `examples/web/atlas.html`, `examples/motion/motion-lab.html`, `examples/editorial/field-manual.html`, and `examples/slides/deck-preview.html`. Verified zero page errors, document `scrollWidth === clientWidth`, resolved `#` fragment anchors, `@page` / `@media print` rules on Editorial, and slide navigation (`#next`, `#prev`, `[data-slide="2"]`, keyboard `ArrowRight`, `#toggleNotes`, `reduced_motion='reduce'`) on Slides. / 通过自动探测本地 Chrome 运行 `check_examples.py`，在 1440/768/390/320 px 四种宽度下完成全部 4 个离线 HTML 示例的溢出、锚点、页面报错、打印规则及交互与减少动态校验。
+- **Motion controls & determinism:** Verified play, pause, mid-playback chapter seeking, reduced-motion disabled playback and snapped scrub, plus byte-identical `7.5s` PNG screenshots after seeking away and returning in one browser session. / 完成 Motion Lab 播放、暂停、打断、减少动态模式及 7.5 秒关键帧字节一致性检查。
+- **General web auditor (`audit_web.py`) & PDF export:** Audited all 4 HTML examples across `1440`, `768`, `390`, `320` px and `reduced_motion='reduce'` with `0` failures and `0` warnings; exported print PDFs via `--print-pdf` for `examples/editorial/field-manual.html` (`389,274` bytes) and `examples/slides/deck-preview.html` (`165,225` bytes). / 使用 `audit_web.py` 对全部 4 个示例完成多宽度及减少动态审计（0 失败 0 警告），并为手册与幻灯片示例实际导出了打印 PDF。
+- **Visual review:** Inspected rendered `1440px` full-page screenshots for all 4 HTML examples (`atlas.html`, `motion-lab.html`, `field-manual.html`, `deck-preview.html`) and `390px` mobile screenshots for `field-manual.html` and `deck-preview.html`, confirming typography containment, non-default palette contrast, diagram clarity, and responsive stacking. / 人工核查了 4 个示例的 1440px 截图及两套新示例的 390px 移动端截图，确认英文文案排版、非默认色板对比度、图示清晰度与移动端重排正常。
+- **Skill purity & repo hygiene:** Verified `0` CJK characters across all 23 Skill files (`SKILL.md`, `core/`, `patterns/`, `mediums/`, `examples/`, `assets/`, `scripts/`), Python `py_compile` across all scripts, and `0` broken relative Markdown links. / 完成全部 23 个 Skill 文件零中文字符核查、`py_compile` 编译检查及全仓库 Markdown 相对链接无断链验证。
+- **Prior MP4 export (verified in V2.0.0):** Actual default render of `render_motion.py` succeeded at `1280×720`, H.264, `24 fps`, `288` frames, `12` seconds, zero decode errors under `ffmpeg`, with 4 sampled keyframes visually inspected (not re-exported in V2.1.0; `render_motion.py` preserves identical deterministic sampling logic with updated browser auto-detection and English copy in `motion-lab.html`). / V2.0.0 阶段已完成默认 MP4 渲染、流解码与四幕关键帧核查（V2.1.0 保留相同渲染逻辑，仅补充浏览器自动探测并将示例文案转为英文，未重复导出新 MP4）。
 
-- **MP4 export:** actual default render succeeded; ffprobe confirmed H.264, 1280×720, 24 fps, 288 frames, 12 seconds; ffmpeg decoded the entire stream without errors. Sampled frames were inspected, not a real-time audiovisual playback review. / 默认 MP4 实际导出成功，确认 H.264、1280×720、24fps、288 帧、12 秒；完整视频流解码无报错。已抽查关键帧，未进行完整实时音画播放审查。
-
-Reproduce / 复现：`python scripts/check_examples.py --chromium /path/to/chromium`
+Reproduce / 复现：`python3 scripts/check_examples.py` and `python3 scripts/audit_web.py --target examples/editorial/field-manual.html --out-dir dist/audit --print-pdf`
 
 ## Known limits / 限制
 
-- The examples use self-contained HTML loaded with Playwright `set_content` because the test environment blocks `file://` navigation. Normal local browser opening is intended but was not separately verified in that environment. / 测试环境限制 `file://`，改用 HTML 内容加载；未单独验证该环境下的本地文件导航。
-- Chromium only; not a certification of Safari, Firefox, touch hardware, assistive technology, WCAG conformance, or import into a particular Agent client. / 仅测试 Chromium，不代表其他浏览器、触控设备、辅助技术、完整无障碍标准或 Agent 客户端导入认证。
-- Motion Lab preserves a 16:9 stage on mobile; video text scales with the stage. Controls and explanatory text reflow. / 移动端保留 16:9 视频画面，画面文字随之缩小；控制区和说明文字响应式重排。
-- Slides and Editorial supply guidance and storyboards, not validated PPTX or PDF examples. No native Morph transition, print-production or professional accessibility audit was performed. / 演示与编辑设计分支提供指南与分镜，不包含已经验证的 PPTX 或 PDF 示例；未进行原生 Morph、印刷生产或专业无障碍认证。
+- The local audit & example suite uses `file://` (with `set_content` fallback where environments block `file://`). / 校验脚本优先尝试 `file://`，在受限环境下回退 `set_content`。
+- Chromium only; not a certification of Safari, Firefox, touch hardware, assistive technology, full WCAG conformance, or import into a particular Agent client. / 仅测试 Chromium，不代表 Safari/Firefox、触控硬件、辅助技术、完整无障碍合规或具体 Agent 客户端导入认证。
+- Motion Lab preserves a `16:9` stage on mobile so stage text scales with the canvas while controls and notes reflow; `deck-preview.html` enforces `16:9` at `>= 720px` and stacks vertically on narrower screens for legibility. / Motion Lab 在移动端保留 16:9 舞台；`deck-preview.html` 在 720px 及以上保持 16:9，更窄屏幕自动垂直重排保证可读性。
+- Slides and Editorial examples are browser/print HTML prototypes and storyboards, not certified native `.pptx` Morph transitions, commercial CMYK offset prints, or professional PDF accessibility audits. / 演示与编辑分支提供可打印 HTML 原型与分镜，未进行原生 PPTX Morph、商业印刷或专业 PDF 无障碍认证。

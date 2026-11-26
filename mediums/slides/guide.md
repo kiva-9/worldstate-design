@@ -1,24 +1,32 @@
-# Slides / 用幻灯片组织空间叙事
+# Slides / Spatial Narrative Across Decks
 
-## 先确认使用方式
+## Confirm Delivery Mode First
 
-现场演讲：每页一个核心信息，辅助材料放演讲备注、附录或额外页。自读型 PPT：需要完整上下文，可分更多页，不靠演讲者解释。用户未指定画幅时以 16:9 为默认起点；优先服从现有模板/品牌/投影要求。可编辑文件与静态预览不是同一种交付，按用户要求选择。
+- **Live talk deck:** One core claim per slide; move supporting evidence and prose into speaker notes or appendix slides.
+- **Self-reading deck:** Include sufficient self-contained context and split dense concepts across additional slides without relying on live narration.
+- Default to `16:9` unless brand guidelines or projection specs require another ratio; respect existing corporate templates and distinguish clearly between editable `.pptx`/Keynote files and static PDF/image previews.
 
-## 画面语法
+## Visual Grammar
 
-- 采用共享边界、基线、索引、主轴，建立整套稿子的空间连续性。每页一处主要焦点，允许部分页面只是一句结论。
-- 断层可呈现两种观点或状态，横断面可呈现流程，罗盘可呈现真实关联，静默页用于明确结论。不要硬把无关联的事实画成星图。
-- 让相邻页像同一个世界的不同视角，而不是相同模板的复制。对象在前后页的位置应帮助理解变化；章节标记保持一致。
-- 演讲型 16:9 建议标题 32–48pt、正文 22–28pt 起步，重要文字距离边缘约 5%–8%；这些是可测试的起点，不是规则。自读型可以更密，但不能用极小字塞材料；保留长文、附录和资料来源。确保真实投影时的可读性。
-- 图形、数据、文字优先原生可编辑元素；必须用图像/复杂 SVG 时检查目标应用兼容性，并保留源图形。不要把全页栅格化来冒充可编辑 PPT。
+- Establish spatial continuity across the deck using shared boundary lines, margins, running indices, and persistent axis coordinates. Keep one primary focal region per slide; allow occasional single-statement pause slides.
+- Use Faultline layouts to contrast two states, Transect for sequential steps, Constellation for genuine non-linear ties, and Quiet Field for conclusions—never force unrelated bullet points into decorative star maps.
+- Consecutive slides should feel like different camera stations within one coherent world rather than stamps of a single template. Track moving objects across frames using shared positions and consistent section tags.
+- For `16:9` live presentations, start around `32-48pt` headings and `22-28pt` body copy with `5-8%` safe margins, adjusting for real room projection distance; self-reading decks may carry denser prose without shrinking into micro-type.
+- Prefer native editable text boxes, shapes, and charts; when complex SVGs or raster figures are required, verify target slide-app rendering and preserve editable source files instead of exporting flat whole-slide bitmaps.
 
-## 幻灯片动效
+## Slide Motion
 
-使用构建顺序（build）表达信息关系，使用共享元素转场（Morph 或可用的等价实现）表达同一对象状态变化。优先真实相邻页中对象的连续性，避免旋转飞入、随机转场、每行字独立弹跳等无意义动效。
+Use build steps to reveal logic incrementally and shared-element transitions (Morph / Magic Move when natively supported by the target tool) to show how one subject transforms. Preserve anchor names, coordinates, and z-order across adjacent slides while holding surrounding elements still; reject spinning entrances, random transitions, and line-by-line bounce animations.
 
-- 基于真实内容制作 2–4 个静态关键帧。明确点击触发、自动播放或演讲者控制；可视条件取决于实际演讲语境，不用一套固定时长。
-- 对同一对象保留名称/位置/层级（目标工具支持时）再变化，其他信息静止。转场建议先测试 250–700ms；复杂演进分步 0.6–1.5s；让重要文字停稳后才进入下一步。
-- 所有动画有静态等价：通过多页分步或最终完整图示保留逻辑。不要假设所有 PPTX/Keynote/Google Slides 渲染器都支持同一种转场。若工具无法原生写入/验证动画，用明确的分步页替代并说明，而非声称实现了 Morph。
-- 若要求真正动画或视频输出，需按 [Motion](../motion/guide.md) 验证播放。
+- Design `2-4` complete static keyframes from real content before animating. Match trigger cadence (click-driven, speaker-paced, or timed) to the presentation context.
+- Test transition timings around `250-700ms` (or `0.6-1.5s` for multi-step diagrams) and hold text long enough to read before advancing.
+- Every deck must maintain a full static fallback via stepped slides or complete static summaries. Never claim native Morph transitions if your pipeline could not verify them inside the target presentation software.
+- For linear video exports of slide narratives, also follow [Motion](../motion/guide.md).
 
-实现前确认目标软件能力；导出后渲染所有页，检查阅读距离、字号、顺序、图表来源、剪裁、动画支持和静态回退。示例：[四段叙事分镜](../../examples/slides/storyboard.md)。
+## Engineering & Review Pipeline
+
+- **Editable `.pptx` generation (preferred for decks):** Build programmatically with `pptxgenjs` (Node.js) or `python-pptx` (Python) on a shared `16:9` grid (`13.333" x 7.5"` or `10" x 5.625"`), locking persistent anchor coordinates `(x, y)` across slides, using native editable shapes/text, and writing context into speaker notes.
+- **Browser / HTML decks (ideal for shareable web previews and PDF handouts):** Follow [deck-preview.html](../../examples/slides/deck-preview.html) with Previous/Next buttons, keyboard arrows, slide index tabs, toggleable speaker notes, instant `prefers-reduced-motion` switching, and `@media print` 1-slide-per-page layout.
+- **Page-by-page rendered review:** Convert generated `.pptx` files via LibreOffice (`soffice --headless --convert-to pdf deck.pptx && pdftoppm -png -r 150 deck.pdf slide`) and inspect every slide for font fallback shifts, text clipping, safe-margin violations, and label collisions; for HTML decks, run [audit_web.py](../../scripts/audit_web.py) with `--print-pdf`.
+
+Confirm target software support upfront and inspect every exported page for reading distance, hierarchy, clipping, and static fallback. Examples: [Four-Slide Storyboard](../../examples/slides/storyboard.md) and [16:9 Interactive Deck](../../examples/slides/deck-preview.html).

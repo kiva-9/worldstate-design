@@ -1,0 +1,20 @@
+/* Optional WORLDSTATE motion tokens; scope to your own project. */
+:root {
+  --ws-motion-instant: 80ms;
+  --ws-motion-feedback: 160ms;
+  --ws-motion-state: 260ms;
+  --ws-motion-scene: 480ms;
+  --ws-motion-enter: cubic-bezier(.16,1,.3,1);
+  --ws-motion-exit: cubic-bezier(.4,0,1,1);
+  --ws-motion-in-out: cubic-bezier(.4,0,.2,1);
+  --ws-motion-stagger: 50ms;
+}
+/* Opt-in utility. Do not hide content before JS runs. */
+.ws-feedback { transition: background-color var(--ws-motion-feedback) var(--ws-motion-in-out), opacity var(--ws-motion-feedback) var(--ws-motion-in-out); }
+.ws-state-transition { transition: transform var(--ws-motion-state) var(--ws-motion-in-out), opacity var(--ws-motion-state) var(--ws-motion-in-out); }
+@media (prefers-reduced-motion: reduce) {
+  .ws-feedback, .ws-state-transition { transition: none; }
+  .ws-ambient-motion { animation: none !important; }
+}
+/* For actual state machines, also implement immediate static state updates,
+   interruption, cleanup, and pause. CSS tokens alone are not accessibility. */

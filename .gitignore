@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+*.rendering.mp4
+/worldstate-motion.mp4
+/dist/

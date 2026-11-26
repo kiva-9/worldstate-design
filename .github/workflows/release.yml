@@ -1,0 +1,299 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Validate, Package & Release Skill
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Fast file & link integrity check
+        run: |
+          python3 - <<'PY'
+          import py_compile
+          import re
+          import sys
+          from pathlib import Path
+
+          root = Path(".").resolve()
+
+          required_files = [
+              "SKILL.md",
+              "README.md",
+              "README.zh-CN.md",
+              "CHANGELOG.md",
+              "CONTRIBUTING.md",
+              "VALIDATION.md",
+              "LICENSE",
+              "examples/web/atlas.html",
+              "examples/motion/motion-lab.html",
+          ]
+          missing_or_empty = []
+          for rel in required_files:
+              p = root / rel
+              if not p.is_file() or p.stat().st_size == 0:
+                  missing_or_empty.append(rel)
+          if missing_or_empty:
+              raise SystemExit(f"Missing or empty required files: {missing_or_empty}")
+
+          license_text = (root / "LICENSE").read_text(encoding="utf-8")
+          if "MIT License" not in license_text:
+              raise SystemExit("LICENSE does not contain 'MIT License'")
+
+          skill_text = (root / "SKILL.md").read_text(encoding="utf-8")
+          fm_match = re.match(r"^---\n(.*?)\n---\n", skill_text, re.DOTALL)
+          if not fm_match:
+              raise SystemExit("SKILL.md is missing valid YAML frontmatter")
+          fm = fm_match.group(1)
+          if not re.search(r"(?m)^name:\s*worldstate-design\s*$", fm):
+              raise SystemExit("SKILL.md frontmatter must declare 'name: worldstate-design'")
+          if not re.search(r"(?m)^description:\s*\S+", fm):
+              raise SystemExit("SKILL.md frontmatter must declare a non-empty 'description'")
+
+          for script in ["scripts/check_examples.py", "scripts/render_motion.py"]:
+              py_compile.compile(str(root / script), doraise=True)
+
+          md_files = sorted(
+              p for p in root.rglob("*.md")
+              if ".git" not in p.parts and ".github" not in p.parts
+          )
+          link_re = re.compile(
+              r'!?\[[^\]]*\]\(([^)]+)\)|src="([^"]+)"|href="([^"]+)"'
+          )
+          broken = []
+          link_count = 0
+          for md in md_files:
+              text = md.read_text(encoding="utf-8")
+              for m in link_re.finditer(text):
+                  target = (m.group(1) or m.group(2) or m.group(3) or "").strip()
+                  if not target or target.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  link_count += 1
+                  clean = target.split("#", 1)[0].split("?", 1)[0]
+                  resolved = (md.parent / clean).resolve()
+                  try:
+                      resolved.relative_to(root)
+                  except ValueError:
+                      broken.append((str(md.relative_to(root)), target, "escapes repository root"))
+                      continue
+                  if not resolved.exists():
+                      broken.append((str(md.relative_to(root)), target, str(resolved)))
+
+          if broken:
+              for src, tgt, reason in broken:
+                  print(f"BROKEN LINK in {src}: {tgt} ({reason})", file=sys.stderr)
+              raise SystemExit(f"Found {len(broken)} broken link(s)")
+
+          print(
+              f"OK: verified {len(required_files)} required files, SKILL.md frontmatter, "
+              f"Python scripts, and {link_count} relative links across {len(md_files)} markdown files."
+          )
+          PY
+
+      - name: Resolve version, title, and release notes
+        id: meta
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          def git(*args: str) -> str:
+              return subprocess.check_output(["git", *args], text=True).strip()
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          head_sha = git("rev-parse", "HEAD")
+
+          # Collect existing vX.Y.Z tags sorted descending
+          raw_tags = [t for t in git("tag", "-l").splitlines() if t.strip()]
+          semver_tags = []
+          for t in raw_tags:
+              m = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", t.strip())
+              if m:
+                  semver_tags.append((tuple(int(x) for x in m.groups()), t.strip()))
+          semver_tags.sort(reverse=True)
+          latest_tag = semver_tags[0][1] if semver_tags else ""
+          existing_tag_set = {t for _, t in semver_tags}
+
+          # Parse latest heading in CHANGELOG.md
+          changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          heading_re = re.compile(
+              r"^##\s+v?(\d+\.\d+\.\d+)(?:\s*[—–-]\s*(.+?))?\s*$",
+              re.MULTILINE,
+          )
+          matches = list(heading_re.finditer(changelog))
+          changelog_ver = ""
+          changelog_subtitle = ""
+          changelog_body = ""
+          if matches:
+              first = matches[0]
+              changelog_ver = first.group(1)
+              changelog_subtitle = (first.group(2) or "").strip()
+              start = first.end()
+              end = matches[1].start() if len(matches) > 1 else len(changelog)
+              changelog_body = changelog[start:end].strip()
+
+          if changelog_ver and f"v{changelog_ver}" not in existing_tag_set:
+              tag = f"v{changelog_ver}"
+              title = (
+                  f"WORLDSTATE Design {tag} — {changelog_subtitle}"
+                  if changelog_subtitle
+                  else f"WORLDSTATE Design {tag}"
+              )
+              use_changelog = "true"
+          elif latest_tag:
+              tag_commit = git("rev-list", "-n", "1", latest_tag)
+              if tag_commit == head_sha:
+                  raise SystemExit(
+                      f"HEAD ({head_sha[:7]}) is already released as {latest_tag}; "
+                      "no new commits to release."
+                  )
+              major, minor, patch = (int(x) for x in latest_tag[1:].split("."))
+              tag = f"v{major}.{minor}.{patch + 1}"
+              title = f"WORLDSTATE Design {tag}"
+              use_changelog = "false"
+          else:
+              tag = "v1.0.0"
+              title = "WORLDSTATE Design v1.0.0"
+              use_changelog = "false"
+
+          lines = [
+              f"# {title}",
+              "",
+              "> **内容决定空间的形状，变化决定时间的节奏。**  ",
+              "> **Design space around meaning. Design motion around change.**",
+              "",
+          ]
+
+          if use_changelog == "true" and changelog_body:
+              lines.extend([
+                  "## 更新内容 / What's Changed",
+                  "",
+                  changelog_body,
+                  "",
+              ])
+          elif use_changelog == "false" and latest_tag:
+              lines.extend(["<!-- GENERATED_NOTES -->", ""])
+
+          lines.extend([
+              "## 安装与使用 / Quick Start",
+              "",
+              f"1. 从本页 Assets 下载 **`worldstate-design-{tag}.zip`** 并解压。",
+              "2. 将解压后的 `worldstate-design/` 目录复制到宿主 Agent 客户端的 Skills 目录，或通过客户端技能导入功能加载。",
+              "3. 若客户端不支持技能导入，可直接让 Agent 阅读仓库根目录的 `SKILL.md` 与对应媒介分支规范。",
+              "",
+              f"1. Download **`worldstate-design-{tag}.zip`** from Assets below and unzip it.",
+              "2. Copy the extracted `worldstate-design/` directory into your Agent client's supported skills folder (or import via its skill manager).",
+              "3. If skills are not supported, ask your Agent to read `SKILL.md` and the linked references directly.",
+              "",
+              "## 文档与已知限制 / Documentation & Scope",
+              "",
+              f"- [English README](https://github.com/{repo}/blob/{tag}/README.md) · "
+              f"[简体中文文档](https://github.com/{repo}/blob/{tag}/README.zh-CN.md) · "
+              f"[Agent Skill (`SKILL.md`)](https://github.com/{repo}/blob/{tag}/SKILL.md)",
+              f"- [Changelog](https://github.com/{repo}/blob/{tag}/CHANGELOG.md) · "
+              f"[Validation & Known Limits](https://github.com/{repo}/blob/{tag}/VALIDATION.md)",
+              "",
+              "自动化与示例检验仅在 Chromium 下运行；Slides 与 Editorial 示例为结构设计方案，而非经过认证的 `.pptx` 或 `.pdf` 成品。详见 `VALIDATION.md`。",
+              "",
+          ])
+
+          if latest_tag and use_changelog == "true":
+              lines.append(
+                  f"**Full Changelog**: https://github.com/{repo}/compare/{latest_tag}...{tag}"
+              )
+
+          Path("/tmp/release_notes.md").write_text(
+              "\n".join(lines).rstrip() + "\n", encoding="utf-8"
+          )
+
+          out_path = Path(os.environ["GITHUB_OUTPUT"])
+          with out_path.open("a", encoding="utf-8") as fh:
+              fh.write(f"tag={tag}\n")
+              fh.write(f"title={title}\n")
+              fh.write(f"prev_tag={latest_tag}\n")
+              fh.write(f"use_changelog={use_changelog}\n")
+
+          print(f"Resolved tag={tag}, title={title}, prev_tag={latest_tag or '(none)'}, use_changelog={use_changelog}")
+          PY
+
+      - name: Generate release notes for auto-bumped release
+        if: steps.meta.outputs.use_changelog == 'false' && steps.meta.outputs.prev_tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          PREV_TAG: ${{ steps.meta.outputs.prev_tag }}
+        run: |
+          GENERATED=$(gh api "repos/${{ github.repository }}/releases/generate-notes" \
+            -f tag_name="$TAG" \
+            -f target_commitish="${{ github.sha }}" \
+            -f previous_tag_name="$PREV_TAG" \
+            --jq '.body // ""')
+          export GENERATED
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          notes_path = Path("/tmp/release_notes.md")
+          text = notes_path.read_text(encoding="utf-8")
+          generated = os.environ.get("GENERATED", "").strip()
+          replacement = (
+              f"## 更新内容 / What's Changed\n\n{generated}" if generated else ""
+          )
+          text = text.replace("<!-- GENERATED_NOTES -->", replacement)
+          notes_path.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Create and push annotated tag
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+          TITLE: ${{ steps.meta.outputs.title }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" "${{ github.sha }}" -m "$TITLE"
+          git push origin "refs/tags/$TAG"
+
+      - name: Package and validate Skill zip
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          ZIP_PATH="/tmp/worldstate-design-${TAG}.zip"
+          git archive --format=zip --prefix=worldstate-design/ -o "$ZIP_PATH" "$TAG"
+          unzip -t "$ZIP_PATH" >/dev/null
+          unzip -l "$ZIP_PATH"
+          unzip -Z1 "$ZIP_PATH" | grep -qx "worldstate-design/SKILL.md"
+          if unzip -Z1 "$ZIP_PATH" | grep -qE '^worldstate-design/(\.github/|\.gitattributes|\.git/|\.DS_Store)'; then
+            echo "ERROR: Unexpected CI or metadata files found in Skill zip" >&2
+            exit 1
+          fi
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          TITLE: ${{ steps.meta.outputs.title }}
+        run: |
+          ZIP_PATH="/tmp/worldstate-design-${TAG}.zip"
+          gh release create "$TAG" "$ZIP_PATH" \
+            --title "$TITLE" \
+            --notes-file /tmp/release_notes.md \
+            --latest

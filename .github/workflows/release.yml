@@ -250,11 +250,16 @@ jobs:
           export GENERATED
           python3 - <<'PY'
           import os
+          import re
           from pathlib import Path
 
           notes_path = Path("/tmp/release_notes.md")
           text = notes_path.read_text(encoding="utf-8")
-          generated = os.environ.get("GENERATED", "").strip()
+          generated = re.sub(
+              r"^##\s+What's Changed\s*\n+",
+              "",
+              os.environ.get("GENERATED", "").strip(),
+          )
           replacement = (
               f"## 更新内容 / What's Changed\n\n{generated}" if generated else ""
           )
@@ -281,7 +286,7 @@ jobs:
           unzip -t "$ZIP_PATH" >/dev/null
           unzip -l "$ZIP_PATH"
           unzip -Z1 "$ZIP_PATH" | grep -qx "worldstate-design/SKILL.md"
-          if unzip -Z1 "$ZIP_PATH" | grep -qE '^worldstate-design/(\.github/|\.gitattributes|\.git/|\.DS_Store)'; then
+          if unzip -Z1 "$ZIP_PATH" | grep -qE '^worldstate-design/(\.github/|\.gitattributes|AGENTS\.md|\.git/|\.DS_Store)'; then
             echo "ERROR: Unexpected CI or metadata files found in Skill zip" >&2
             exit 1
           fi

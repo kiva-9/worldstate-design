@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>潮汐之间 · WORLDSTATE 风格示范</title><style>/* WORLDSTATE: optional foundations, not a page template. */
+:root {
+  --ws-ink: #172322;
+  --ws-paper: #EDE9DE;
+  --ws-signal: #DCFA62;
+  --ws-mist: #C2B7E2;
+  --ws-ice: #BFE1E4;
+  --ws-ember: #F5A183;
+  --ws-line-paper: #546662;
+  --ws-line-ink: #9CB1A5;
+  --ws-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --ws-serif: "Noto Serif SC", "Songti SC", STSong, Georgia, serif;
+  --ws-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ws-gutter: clamp(1.25rem, 5vw, 6rem);
+  --ws-section: clamp(3rem, 7vw, 7rem);
+  --ws-ease: cubic-bezier(.2,.7,.2,1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--ws-paper); color: var(--ws-ink); font: 1rem/1.65 var(--ws-sans); }
+h1,h2,h3,p { margin: 0; }
+h1,h2 { text-wrap: balance; }
+img,svg { max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .22em; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.ws-dark { background: var(--ws-ink); color: var(--ws-paper); }
+.ws-light { background: var(--ws-paper); color: var(--ws-ink); }
+.ws-meta { font: 600 .75rem/1.55 var(--ws-mono); letter-spacing: .12em; }
+.ws-display { font: 750 clamp(2.5rem, 6.5vw, 6.5rem)/1.07 var(--ws-sans); letter-spacing: -.045em; overflow-wrap: anywhere; }
+.ws-title { font: 730 clamp(1.8rem, 3.6vw, 3.7rem)/1.17 var(--ws-sans); letter-spacing: -.035em; }
+.ws-prose { font: 400 clamp(1rem, 1.15vw, 1.125rem)/1.85 var(--ws-serif); max-width: 66ch; }
+.ws-prose p + p { margin-top: 1em; }
+.ws-section { padding: var(--ws-section) var(--ws-gutter); }
+.ws-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: clamp(1rem, 2.4vw, 2.5rem); }
+.ws-grid > * { min-width: 0; }
+.ws-line { stroke: currentColor; stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
+.ws-action { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.3rem; padding: .65rem .85rem; min-height: 44px; font-weight: 700; background: var(--ws-signal); color: var(--ws-ink); border: 1px solid var(--ws-ink); text-decoration: none; transition: background-color 160ms var(--ws-ease); }
+.ws-action:hover { background: var(--ws-ice); }
+.ws-dark .ws-action:focus-visible { outline-color: var(--ws-paper); }
+.ws-skip { position: absolute; left: 1rem; top: 1rem; transform: translateY(-180%); z-index: 10; padding: .6rem 1rem; background: var(--ws-signal); color: var(--ws-ink); }
+.ws-skip:focus { transform: translateY(0); }
+@media (max-width: 700px) { .ws-grid { grid-template-columns: minmax(0, 1fr); } .ws-grid > * { grid-column: auto !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+
+html { scroll-behavior: smooth; }
+body { overflow-wrap: break-word; }
+header { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1rem var(--ws-gutter); background:var(--ws-ink); color:var(--ws-paper); border-bottom:1px solid #546662; }
+.brand {font-weight:800;letter-spacing:-.03em;font-size:1.1rem;text-decoration:none;}
+header a:last-child { font-size:.8rem; min-height:44px; display:flex; align-items:center; }
+.hero { position:relative; min-height:min(690px,85svh); isolation:isolate; align-items:center; }
+.hero-copy { grid-column:1/8; z-index:1; }
+.hero-copy .ws-meta { color:var(--ws-signal); margin-bottom:2rem; }
+.hero-copy h1 { max-width:9em; }
+.hero-copy p { margin:1.6rem 0 2rem; max-width:32em; }
+.hero-graphic { grid-column:8/13; align-self:stretch; position:relative; min-height:350px; display:flex; align-items:center; justify-content:center; }
+.hero-graphic svg { width:100%; overflow:visible; }
+.hero-graphic::before { content:""; position:absolute; inset:-3rem -1rem -3rem 12%; background:var(--ws-mist); clip-path:polygon(17% 0,100% 0,84% 86%,0 100%); z-index:-1; }
+.hero-graphic .map-label { position:absolute; bottom:0; right:1rem; color:var(--ws-ink); font-size:.7rem; background:var(--ws-mist); padding:.3rem .5rem; }
+.atlas { border-bottom:1px solid var(--ws-line-paper); }
+.atlas-intro { grid-column:1/5; }
+.atlas-intro h2 { margin:.7rem 0 1rem; }
+.atlas-nav { grid-column:6/13; list-style:none; margin:0; padding:0; position:relative; }
+.atlas-nav::before { content:""; position:absolute; width:1px; background:var(--ws-line-paper); top:1.5rem; bottom:1.5rem; left:12px; }
+.atlas-nav li { margin-left:12px; border-bottom:1px solid var(--ws-line-paper); }
+.atlas-nav a { position:relative; min-height:74px; display:grid; grid-template-columns:3.2rem 1fr auto; align-items:center; gap:.9rem; text-decoration:none; padding:1rem .5rem 1rem 1.2rem; transition:background .18s; }
+.atlas-nav a:before { content:""; position:absolute; left:-6px; width:13px;height:13px;border-radius:50%;border:1px solid var(--ws-ink);background:var(--ws-signal); }
+.atlas-nav a:hover {background:var(--ws-ice);}
+.atlas-nav strong { font-size:clamp(1.1rem,2.5vw,1.8rem); }
+.atlas-nav .ws-meta {letter-spacing:0;}
+.chapter { position:relative; }
+.chapter-label { display:flex; align-items:center; gap:1rem; margin-bottom:2rem; }
+.chapter-label::after {content:""; height:1px; background:currentColor; opacity:.5; flex:1;}
+.rift-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(90px,18%) minmax(0,1fr); gap:clamp(1.4rem,4vw,4rem); align-items:center; }
+.rift-layout h2 {margin:.7rem 0 1.3rem;}
+.rift-layout h3 {font-size:1.3rem;margin-bottom:.9rem;}
+.rift-graphic { display:flex;align-items:center; justify-content:center; align-self:stretch; min-height:300px; position:relative; color:var(--ws-ink); }
+.rift-graphic::before { content:""; position:absolute; inset:-3rem 0; background:var(--ws-signal); clip-path:polygon(18% 0,85% 0,100% 100%,0 100%); }
+.rift-graphic svg {position:relative; width:85%;}
+.tension { background:var(--ws-paper); }
+.tension .heading { grid-column:1/6; }
+.tension .heading h2 {margin:.7rem 0 1.2rem;}
+.tension .figure { grid-column:7/13; position:relative; display:flex; align-items:center; justify-content:center; background:var(--ws-ember); padding:2rem; clip-path:polygon(5% 0,100% 0,94% 100%,0 100%); min-height:280px; }
+.tension .figure svg {width:100%; max-height:300px; }
+.tension .note { grid-column:3/10; margin-top:2.2rem; border-top:1px solid var(--ws-line-paper); padding-top:1.2rem; }
+.transect { background:var(--ws-ice); }
+.transect h2 {margin:.5rem 0 2.4rem;}
+.transect ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; padding:0; margin:0; gap:2rem; border-top:1px solid var(--ws-ink); }
+.transect li {position:relative;padding-top:1.5rem;}
+.transect li:before {content:""; position:absolute; top:-7px;left:0; width:13px;height:13px; background:var(--ws-ink); transform:rotate(45deg);}
+.transect li h3 {margin:.5rem 0 .8rem;}
+.end { overflow:hidden; position:relative; min-height:430px; }
+.end h2 {margin:1rem 0 1.4rem;}
+.end .ws-prose {max-width:40em;}
+.end .end-line {width:100%; height:100px; margin:2rem 0 0;}
+.end .return {display:inline-flex; min-height:44px; align-items:center; font-size:.85rem; }
+footer {display:flex; justify-content:space-between; gap:1rem; padding:1.1rem var(--ws-gutter);border-top:1px solid var(--ws-line-ink); }
+@media(max-width:900px) {
+  .hero {min-height:auto;}
+  .hero-copy {grid-column:1/8;}
+  .hero-graphic {grid-column:8/13; min-height:250px;}
+  .rift-layout {grid-template-columns:1fr 80px 1fr;gap:1.5rem;}
+}
+@media(max-width:700px) {
+  header {gap:.5rem;}
+  .hero {gap:2.5rem;}
+  .hero-copy .ws-meta {margin-bottom:1.3rem;}
+  .hero-graphic {min-height:230px; max-height:310px; padding:1.2rem 2rem;}
+  .hero-graphic svg {max-height:260px;}
+  .hero-graphic::before {inset:0 0 0 12%;}
+  .hero-graphic .map-label {bottom:1rem;}
+  .atlas-nav {margin-top:1rem;}
+  .atlas-nav a {grid-template-columns:2rem 1fr auto;gap:.5rem;}
+  .rift-layout {grid-template-columns:1fr;gap:2rem;}
+  .rift-graphic {min-height:95px;max-height:125px;overflow:hidden;}
+  .rift-graphic::before {inset:0;clip-path:polygon(0 12%,100% 0,100% 85%,0 100%);}
+  .rift-graphic svg {height:95px;width:auto;}
+  .tension .figure {min-height:180px;}
+  .tension .note {margin-top:.5rem;}
+  .transect ol {grid-template-columns:1fr;border-top:none;border-left:1px solid var(--ws-ink);gap:1.5rem;}
+  .transect li {padding:0 0 0 1.5rem;}
+  .transect li:before {left:-7px;top:5px;}
+  .end {min-height:0;}
+  .end .end-line {height:70px;}
+  footer {flex-wrap:wrap;}
+}
+@media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto;}}
+</style></head>
+<body id="top"><a class="ws-skip" href="#main">跳至正文</a>
+<header><a class="brand" href="#top">TIDELINE<span style="color:var(--ws-signal)"> / </span>潮汐之间</a><a href="#atlas">探索索引 <span aria-hidden="true">↘</span></a></header>
+<main id="main">
+<section class="hero ws-dark ws-section ws-grid" aria-labelledby="title">
+<div class="hero-copy"><div class="ws-meta">WORLDSTATE / VISUAL STUDY 01</div><h1 id="title" class="ws-display">陆地结束的地方。</h1><p class="ws-prose">潮汐不是一条固定的线。它是一段不断变化的边界，也是观察两种世界如何相遇的起点。</p><a class="ws-action" href="#atlas">进入观测区域 <span aria-hidden="true">↘</span></a></div>
+<div class="hero-graphic" aria-hidden="true"><svg viewBox="0 0 380 360" xmlns="http://www.w3.org/2000/svg"><g stroke="#172322" stroke-width=".8" fill="none"><ellipse cx="190" cy="180" rx="26" ry="12.5" transform="rotate(-28 190 180)"/><ellipse cx="190" cy="180" rx="42" ry="20.2" transform="rotate(-28 190 180)"/><ellipse cx="190" cy="180" rx="58" ry="27.8" transform="rotate(-28 190 180)"/><ellipse cx="190" cy="180" rx="74" ry="35.5" transform="rotate(-28 190 180)"/><ellipse cx="190" cy="180" rx="90" ry="43.2" transform="rotate(-28 190 180)"/><ellipse cx="190" cy="180" rx="106" ry="50.9" transform="rotate(-28 190 180)"/><ellipse cx="190" cy="180" rx="122" ry="58.6" transform="rotate(-28 190 180)"/><ellipse cx="190" cy="180" rx="138" ry="66.2" transform="rotate(-28 190 180)"/><ellipse cx="190" cy="180" rx="154" ry="73.9" transform="rotate(-28 190 180)"/><path d="M20 310 L350 50 M190 20 V340 M20 180 H360" stroke-dasharray="4 7"/><circle cx="190" cy="180" r="8" fill="#DCFA62"/><circle cx="275" cy="109" r="5" fill="#EDE9DE"/><circle cx="100" cy="246" r="4" fill="#172322"/></g><g fill="#172322" font-size="10" font-family="monospace"><text x="202" y="173">ORIGIN</text><text x="282" y="100">01</text><text x="78" y="267">02</text></g></svg><span class="map-label ws-meta">ABSTRACT / NOT TO SCALE</span></div>
+</section>
+<section id="atlas" class="atlas ws-section ws-grid" aria-labelledby="atlas-title"><div class="atlas-intro"><div class="ws-meta">INDEX / THREE REGIONS</div><h2 id="atlas-title" class="ws-title">选择观测方向</h2><p class="ws-prose">一份关于边界、相遇与变化的概念展览。你可以顺序阅读，也可以从任意坐标开始。</p></div><ol class="atlas-nav"><li><a href="#boundary"><span class="ws-meta">01</span><strong>移动的边界</strong><span aria-hidden="true">↗</span></a></li><li><a href="#resonance"><span class="ws-meta">02</span><strong>两个相遇的世界</strong><span aria-hidden="true">↗</span></a></li><li><a href="#route"><span class="ws-meta">03</span><strong>沿线观察</strong><span aria-hidden="true">↗</span></a></li></ol></section>
+<section id="boundary" class="chapter ws-section ws-dark" aria-labelledby="boundary-title"><div class="chapter-label ws-meta">FIELD / 01 · BOUNDARY</div><div class="rift-layout"><div><h2 id="boundary-title" class="ws-title">边界，本身也是空间。</h2><p class="ws-prose">在陆地与海洋之间，界线并不是故事的终点。它本身就构成了一个值得观察的区域。</p></div><div class="rift-graphic" aria-hidden="true"><svg viewBox="0 0 270 320" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M18 28 C60 -4,98 60,142 28 S212 -4,252 28"/><path d="M18 50 C60 18,98 82,142 50 S212 18,252 50"/><path d="M18 72 C60 40,98 104,142 72 S212 40,252 72"/><path d="M18 94 C60 62,98 126,142 94 S212 62,252 94"/><path d="M18 116 C60 84,98 148,142 116 S212 84,252 116"/><path d="M18 138 C60 106,98 170,142 138 S212 106,252 138"/><path d="M18 160 C60 128,98 192,142 160 S212 128,252 160"/><path d="M18 182 C60 150,98 214,142 182 S212 150,252 182"/><path d="M18 204 C60 172,98 236,142 204 S212 172,252 204"/><path d="M18 226 C60 194,98 258,142 226 S212 194,252 226"/><path d="M18 248 C60 216,98 280,142 248 S212 216,252 248"/><path d="M18 270 C60 238,98 302,142 270 S212 238,252 270"/><path d="M18 292 C60 260,98 324,142 292 S212 260,252 292"/><circle cx="135" cy="160" r="12" fill="#EDE9DE"/><path d="M129 160H141M135 154V166"/></svg></div><div><h3>不要急着划分两侧。</h3><p class="ws-prose">尝试把视线放在变化发生的位置：这里有什么差异？什么正在被连接？什么保留了自身的形状？</p></div></div></section>
+<section id="resonance" class="tension ws-section ws-grid" aria-labelledby="resonance-title"><div class="heading"><div class="ws-meta">FIELD / 02 · RESONANCE</div><h2 id="resonance-title" class="ws-title">相遇，不等于合并。</h2><p class="ws-prose">两种空间可以接近，也可以保持距离。它们的关系不需要通过抹掉各自的边界来成立。</p></div><div class="figure" aria-hidden="true"><svg viewBox="0 0 380 300"><g fill="none" stroke="#172322" stroke-width=".9"><ellipse cx="132" cy="150" rx="18" ry="13.1" transform="rotate(-22 132 150)"/><ellipse cx="132" cy="150" rx="31" ry="22.6" transform="rotate(-22 132 150)"/><ellipse cx="132" cy="150" rx="44" ry="32.1" transform="rotate(-22 132 150)"/><ellipse cx="132" cy="150" rx="57" ry="41.6" transform="rotate(-22 132 150)"/><ellipse cx="132" cy="150" rx="70" ry="51.1" transform="rotate(-22 132 150)"/><ellipse cx="132" cy="150" rx="83" ry="60.6" transform="rotate(-22 132 150)"/><ellipse cx="132" cy="150" rx="96" ry="70.1" transform="rotate(-22 132 150)"/><ellipse cx="132" cy="150" rx="109" ry="79.6" transform="rotate(-22 132 150)"/><ellipse cx="248" cy="150" rx="18" ry="13.1" transform="rotate(23 248 150)"/><ellipse cx="248" cy="150" rx="31" ry="22.6" transform="rotate(23 248 150)"/><ellipse cx="248" cy="150" rx="44" ry="32.1" transform="rotate(23 248 150)"/><ellipse cx="248" cy="150" rx="57" ry="41.6" transform="rotate(23 248 150)"/><ellipse cx="248" cy="150" rx="70" ry="51.1" transform="rotate(23 248 150)"/><ellipse cx="248" cy="150" rx="83" ry="60.6" transform="rotate(23 248 150)"/><ellipse cx="248" cy="150" rx="96" ry="70.1" transform="rotate(23 248 150)"/><ellipse cx="248" cy="150" rx="109" ry="79.6" transform="rotate(23 248 150)"/></g><g fill="#DCFA62" stroke="#172322"><circle cx="132" cy="150" r="6"/><circle cx="248" cy="150" r="6"/></g></svg></div><p class="note ws-prose">图形中的两个中心始终独立，重叠的轮廓只是用来表达它们之间的关系。这里的曲线是概念图形，并非地形测量数据。</p></section>
+<section id="route" class="transect ws-section" aria-labelledby="route-title"><div class="ws-meta">FIELD / 03 · TRANSECT</div><h2 id="route-title" class="ws-title">一条可重复的观察路径</h2><ol><li><div class="ws-meta">01 / ARRIVE</div><h3>抵达</h3><p class="ws-prose">选择一个起点，不提前规定所有发现。</p></li><li><div class="ws-meta">02 / NOTICE</div><h3>留意</h3><p class="ws-prose">观察两种空间交汇的位置与变化。</p></li><li><div class="ws-meta">03 / RETURN</div><h3>再访</h3><p class="ws-prose">换一个时间回来，看看哪些细节不同。</p></li></ol></section>
+<section class="end ws-section ws-dark" aria-labelledby="end-title"><div class="ws-meta" style="color:var(--ws-signal)">HORIZON / OPEN END</div><h2 id="end-title" class="ws-title">边界之外，还有下一次相遇。</h2><p class="ws-prose">这是一份以空间叙事为核心的静态风格示范。它没有虚构的观测指标，也没有要求你按照固定路线完成体验。</p><svg class="end-line" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 65 C200 4 330 80 530 58 S800 75 980 18" stroke="#EDE9DE" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/><circle cx="980" cy="18" r="5" fill="#DCFA62"/></svg><a href="#atlas" class="return">返回观测索引 <span aria-hidden="true">↗</span></a></section>
+</main><footer class="ws-dark ws-meta"><span>WORLDSTATE / DESIGN LANGUAGE</span><span>CONCEPT DEMO · 01</span></footer></body></html>
